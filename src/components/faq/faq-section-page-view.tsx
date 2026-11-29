@@ -1,203 +1,49 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ChevronRight } from "lucide-react";
-import {
-  FAQ_QUESTION_SECTIONS,
-  Language,
-  FaqSectionMeta,
-} from "@/data/faq";
-import { ACCENT_STYLES, LanguageToggle, t } from "./faq-theme";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ALL_FAQ_PAGES, FAQ_QUESTION_SECTIONS, Language } from "@/data/faq";
+import { t } from "./faq-theme";
 import { FaqHero } from "./faq-hero";
 import { FaqSectionBlock } from "./faq-section-block";
 import { FaqGlossaryAndClosing } from "./faq-glossary-and-closing";
 import { FaqWelcomeGuide } from "./faq-welcome-guide";
 
-const ACCENT_TO_GRADIENT: Record<FaqSectionMeta["accent"], string> = {
-  blue: "from-[#0F4796] via-[#1a5bbf] to-[#0F4796]",
-  amber: "from-amber-700 via-amber-600 to-amber-700",
-  cyan: "from-cyan-700 via-cyan-600 to-cyan-700",
-  emerald: "from-emerald-700 via-emerald-600 to-emerald-700",
-  indigo: "from-indigo-700 via-indigo-600 to-indigo-700",
-  rose: "from-rose-700 via-rose-600 to-rose-700",
-  teal: "from-teal-700 via-teal-600 to-teal-700",
-  sky: "from-sky-700 via-sky-600 to-sky-700",
-  violet: "from-violet-700 via-violet-600 to-violet-700",
-};
-
-interface FaqSectionPageViewProps {
-  slug: string;
-}
-
-export const FaqSectionPageView: React.FC<FaqSectionPageViewProps> = ({ slug }) => {
+export function FaqSectionPageView({ slug }: { slug: string }) {
   const [lang, setLang] = useState<Language>("en");
+  const index = ALL_FAQ_PAGES.findIndex(page => page.slug === slug);
+  const page = ALL_FAQ_PAGES[index];
+  const section = FAQ_QUESTION_SECTIONS.find(item => item.slug === slug);
+  if (!page) return null;
+  const previous = ALL_FAQ_PAGES[index - 1];
+  const next = ALL_FAQ_PAGES[index + 1];
 
-  // Welcome Guide special case
-  const isWelcomeGuide = slug === "welcome-guide";
-  const isGlossary = slug === "glossary";
-
-  const section = isWelcomeGuide || isGlossary
-    ? null
-    : FAQ_QUESTION_SECTIONS.find((s) => s.slug === slug);
-
-  // Sibling sections for prev/next nav
-  const currentIdx = FAQ_QUESTION_SECTIONS.findIndex((s) => s.slug === slug);
-  const prevSection = currentIdx > 0 ? FAQ_QUESTION_SECTIONS[currentIdx - 1] : null;
-  const nextSection =
-    currentIdx < FAQ_QUESTION_SECTIONS.length - 1
-      ? FAQ_QUESTION_SECTIONS[currentIdx + 1]
-      : null;
-
-  if (!isWelcomeGuide && !isGlossary && !section) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <p className="text-2xl font-black text-slate-900">Section not found</p>
-          <Link href="/faq" className="text-blue-600 font-bold underline">
-            ← Back to FAQ Hub
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  const gradient =
-    section ? ACCENT_TO_GRADIENT[section.accent] : ACCENT_TO_GRADIENT.blue;
-
-  return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Topbar with lang toggle — below hero */}
-      {section ? (
-        <FaqHero
-          lang={lang}
-          onLangChange={setLang}
-          showSearch={false}
-          sectionTitle={section.title}
-          sectionSubtitle={section.subtitle}
-          accentClass={gradient}
-        />
-      ) : (
-        <FaqHero
-          lang={lang}
-          onLangChange={setLang}
-          showSearch={false}
-          sectionTitle={
-            isWelcomeGuide
-              ? { en: "Welcome, Expo at a Glance & Key Dates", ne: "स्वागत र मुख्य मितिहरू" }
-              : { en: "Glossary, Closing & Leadership Contacts", ne: "शब्दावली र अन्तिम सन्देश" }
-          }
-          sectionSubtitle={
-            isWelcomeGuide
-              ? {
-                  en: "5 Platforms · Targets · Key Milestone Calendar · Who Should Read Which Part",
-                  ne: "५ प्लेटफर्म · लक्ष्य · मुख्य मितिहरू · तपाईँले पढ्नुपर्ने भाग",
-                }
-              : {
-                  en: "22 abbreviations and key terms explained in EN + नेपाली",
-                  ne: "22 मुख्य शब्दावली EN + नेपाली मा",
-                }
-          }
-          accentClass={ACCENT_TO_GRADIENT.blue}
-        />
-      )}
-
-      <div className="container mx-auto px-4 md:px-8 py-6 md:py-10 max-w-5xl space-y-6">
-        {/* Breadcrumb + lang switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <nav className="flex items-center gap-1 text-xs font-medium text-slate-500 flex-wrap">
-            <Link href="/" className="hover:text-blue-600 transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/faq" className="hover:text-blue-600 transition">FAQ Hub</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-slate-800 font-bold">
-              {section ? t(section.partLabel, lang) : (isWelcomeGuide ? "Welcome Guide" : "Glossary")}
-            </span>
-          </nav>
-
-          <LanguageToggle lang={lang} onChange={setLang} variant="light" />
-        </div>
-
-        {/* Main content */}
-        {isWelcomeGuide && (
-          <FaqWelcomeGuide lang={lang} showDedicatedLink={false} />
-        )}
-
-        {isGlossary && (
-          <FaqGlossaryAndClosing lang={lang} />
-        )}
-
-        {section && (
-          <FaqSectionBlock
-            section={section}
-            lang={lang}
-            defaultOpenAll
-            showDedicatedPageLink={false}
-          />
-        )}
-
-        {/* Prev / Next nav */}
-        {!isWelcomeGuide && !isGlossary && (
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-4">
-            {prevSection ? (
-              <Link
-                href={`/faq/${prevSection.slug}`}
-                className="flex items-center gap-2 px-4 py-3 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50 transition text-sm font-bold text-slate-700 group max-w-xs"
-              >
-                <ArrowLeft className="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0" />
-                <div className="text-left min-w-0">
-                  <div className="text-xs text-slate-400 uppercase tracking-wide">
-                    {lang === "en" ? "Previous" : "अघिल्लो"}
-                  </div>
-                  <div className="truncate">{t(prevSection.title, lang)}</div>
-                </div>
-              </Link>
-            ) : (
-              <Link
-                href="/faq/welcome-guide"
-                className="flex items-center gap-2 px-4 py-3 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50 transition text-sm font-bold text-slate-700 group"
-              >
-                <ArrowLeft className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
-                <span>{lang === "en" ? "Welcome Guide" : "स्वागत निर्देशिका"}</span>
-              </Link>
-            )}
-
-            {nextSection ? (
-              <Link
-                href={`/faq/${nextSection.slug}`}
-                className="flex items-center gap-2 px-4 py-3 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50 transition text-sm font-bold text-slate-700 group max-w-xs text-right ml-auto"
-              >
-                <div className="text-right min-w-0">
-                  <div className="text-xs text-slate-400 uppercase tracking-wide">
-                    {lang === "en" ? "Next" : "अर्को"}
-                  </div>
-                  <div className="truncate">{t(nextSection.title, lang)}</div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 shrink-0" />
-              </Link>
-            ) : (
-              <Link
-                href="/faq/glossary"
-                className="flex items-center gap-2 px-4 py-3 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50 transition text-sm font-bold text-slate-700 group ml-auto"
-              >
-                <span>{lang === "en" ? "Glossary & Closing" : "शब्दावली र अन्तिम सन्देश"}</span>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
-              </Link>
-            )}
+  return <div lang={lang} className="min-h-screen bg-white">
+    <FaqHero lang={lang} onLangChange={setLang} showSearch={false} sectionTitle={page.title} sectionSubtitle={section?.subtitle ?? page.description} />
+    <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+      <Link href="/faq" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"><ChevronLeft aria-hidden="true" className="h-4 w-4" />{lang === "en" ? "All FAQ topics" : "सबै प्रश्नोत्तर विषय"}</Link>
+      <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <nav aria-label={lang === "en" ? "FAQ topics" : "प्रश्नोत्तर विषय"} className="lg:sticky lg:top-28">
+          <details className="rounded-lg border border-slate-200 p-3 lg:hidden">
+            <summary className="cursor-pointer text-sm font-medium">{lang === "en" ? "Browse other topics" : "अन्य विषय हेर्नुहोस्"}</summary>
+            <div className="mt-3 space-y-1">{ALL_FAQ_PAGES.map(entry => <Link key={entry.slug} href={`/faq/${entry.slug}`} aria-current={entry.slug === slug ? "page" : undefined} className={`block rounded-md px-3 py-2 text-sm ${entry.slug === slug ? "bg-blue-50 font-semibold text-blue-800" : "text-slate-600 hover:bg-slate-50"}`}>{t(entry.shortTitle, lang)}</Link>)}</div>
+          </details>
+          <div className="hidden lg:block">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-500">{lang === "en" ? "In this guide" : "यस निर्देशिकामा"}</p>
+            <div className="space-y-1">{ALL_FAQ_PAGES.map(entry => <Link key={entry.slug} href={`/faq/${entry.slug}`} aria-current={entry.slug === slug ? "page" : undefined} className={`flex items-start gap-2 rounded-md px-3 py-2.5 text-sm leading-relaxed ${entry.slug === slug ? "bg-blue-50 font-semibold text-blue-800" : "text-slate-600 hover:bg-slate-50"}`}><span className="min-w-5 text-xs tabular-nums text-slate-400">{entry.partNumber}</span>{t(entry.shortTitle, lang)}</Link>)}</div>
           </div>
-        )}
-
-        {/* Back to hub */}
-        <div className="text-center pt-2">
-          <Link
-            href="/faq"
-            className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-800 transition"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            {lang === "en" ? "Back to Full FAQ Hub" : "पूर्ण FAQ Hub मा जानुहोस्"}
-          </Link>
+        </nav>
+        <div className="min-w-0 space-y-8">
+          {slug === "welcome-guide" && <FaqWelcomeGuide lang={lang} showDedicatedLink={false} />}
+          {slug === "glossary" && <FaqGlossaryAndClosing lang={lang} />}
+          {section && <FaqSectionBlock key={slug} section={section} lang={lang} showDedicatedPageLink={false} />}
+          <nav aria-label={lang === "en" ? "Previous and next topic" : "अघिल्लो र अर्को विषय"} className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2">
+            {previous ? <Link href={`/faq/${previous.slug}`} className="flex min-w-0 items-center gap-3 rounded-lg p-3 text-sm hover:bg-slate-50"><ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" /><span><span className="mb-1 block text-xs text-slate-500">{lang === "en" ? "Previous topic" : "अघिल्लो विषय"}</span>{t(previous.shortTitle, lang)}</span></Link> : <span />}
+            {next && <Link href={`/faq/${next.slug}`} className="flex min-w-0 items-center justify-end gap-3 rounded-lg p-3 text-right text-sm hover:bg-slate-50"><span><span className="mb-1 block text-xs text-slate-500">{lang === "en" ? "Next topic" : "अर्को विषय"}</span>{t(next.shortTitle, lang)}</span><ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>}
+          </nav>
         </div>
       </div>
     </div>
-  );
-};
+  </div>;
+}

@@ -1,0 +1,25 @@
+/* Hallmark · restrained guide directory and reading layout.
+ * Pre-emit critique: Philosophy 4, Hierarchy 4, Execution 4,
+ * Specificity 4, Restraint 5, Variety 3. Existing site tokens and font inherited. */
+.faq-guide {
+  --faq-focus: hsl(215 82% 38%);
+  --faq-heading: hsl(215 72% 30%);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.faq-guide :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--faq-focus);
+  outline-offset: 4px;
+}
+.faq-guide :is(button, select, summary) { min-height: 44px; }
+.faq-guide table { min-width: 440px; }
+.faq-guide th { white-space: normal; }
+.faq-guide :is(h1, h2, h3) { text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) {
+  .faq-guide *, .faq-guide *::before, .faq-guide *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+.faq-guide h1, .faq-guide h2 { color: var(--faq-heading); }
