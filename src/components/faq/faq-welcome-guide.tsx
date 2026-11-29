@@ -23,7 +23,7 @@ interface FaqWelcomeGuideProps {
 export const FaqWelcomeGuide: React.FC<FaqWelcomeGuideProps> = ({
   lang,
   onJumpToSection,
-  showDedicatedLink = true,
+  showDedicatedLink = false,
 }) => {
   return (
     <section
@@ -31,7 +31,7 @@ export const FaqWelcomeGuide: React.FC<FaqWelcomeGuideProps> = ({
       className="scroll-mt-24 rounded-xl border border-slate-200 bg-white shadow-none overflow-hidden"
     >
       {/* Header Banner */}
-      <div className="bg-slate-50 px-6 py-6 sm:px-8 text-slate-900">
+      <div className="bg-slate-50 px-4 py-5 sm:px-8 text-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-400 text-slate-950 font-semibold text-lg shadow-none">
@@ -61,7 +61,7 @@ export const FaqWelcomeGuide: React.FC<FaqWelcomeGuideProps> = ({
         </div>
       </div>
 
-      <div className="p-6 sm:p-8 space-y-8">
+      <div className="p-4 sm:p-8 space-y-8">
         {/* Intro & Summit Call Notice */}
         <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 sm:p-5 flex gap-3 items-start">
           <Info className="w-5 h-5 text-slate-700 shrink-0 mt-0.5" />
@@ -107,7 +107,7 @@ export const FaqWelcomeGuide: React.FC<FaqWelcomeGuideProps> = ({
                   {content}
                 </button>
               ) : (
-                <Link key={idx} href={`/faq/${item.targetSlug}`} className="h-full block">
+                <Link key={idx} href={`/faq#section-${item.targetSlug}`} className="h-full block">
                   {content}
                 </Link>
               );

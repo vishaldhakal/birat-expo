@@ -79,7 +79,7 @@ export const FaqDataTable: React.FC<{
           {t(table.caption, lang)}
         </div>
       )}
-      <div className="overflow-x-auto">
+      <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label={table.caption ? t(table.caption, lang) : lang === "en" ? "Scrollable information table" : "जानकारी तालिका"}>
         <table className="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr className="bg-slate-100 text-slate-900">

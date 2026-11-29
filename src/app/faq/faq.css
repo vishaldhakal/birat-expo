@@ -23,3 +23,12 @@
 }
 
 .faq-guide h1, .faq-guide h2 { color: var(--faq-heading); }
+
+/* Leave room for the site header and the compact topic picker. */
+.faq-guide [id^="section-"], .faq-guide [id^="q-"] { scroll-margin-top: 13rem; }
+.faq-guide section, .faq-guide section > div { min-width: 0; }
+.faq-guide [role="region"]:focus-visible { outline: 2px solid var(--faq-focus); outline-offset: 2px; }
+@media (max-width: 639px) {
+  .faq-guide h2 { font-size: 1.25rem; line-height: 1.5; }
+  .faq-guide h1 { font-size: 1.875rem; line-height: 1.3; }
+}

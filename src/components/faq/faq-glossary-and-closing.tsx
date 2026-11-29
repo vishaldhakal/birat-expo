@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { BookOpen, ExternalLink, Megaphone, Phone, Users } from "lucide-react";
+import { BookOpen, Megaphone, Phone, Users } from "lucide-react";
 import {
   CLOSING_MESSAGE,
   GLOSSARY_ITEMS,
@@ -23,7 +23,7 @@ export const FaqGlossaryAndClosing: React.FC<FaqGlossaryAndClosingProps> = ({ la
     <div id="section-glossary" className="scroll-mt-24 space-y-6">
       {/* Glossary */}
       <section className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-        <div className="bg-slate-50 px-6 py-5 sm:px-8 flex items-center gap-3">
+        <div className="bg-slate-50 px-4 py-5 sm:px-8 flex items-center gap-3">
           <BookOpen className="w-6 h-6 text-slate-500" />
           <div>
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
@@ -36,7 +36,7 @@ export const FaqGlossaryAndClosing: React.FC<FaqGlossaryAndClosingProps> = ({ la
             </h2>
           </div>
         </div>
-        <div className="p-6 sm:p-8">
+        <div className="p-4 sm:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {displayedGlossary.map((item) => (
               <div
@@ -69,7 +69,7 @@ export const FaqGlossaryAndClosing: React.FC<FaqGlossaryAndClosingProps> = ({ la
 
       {/* Leadership Contacts */}
       <section className="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
-        <div className="bg-slate-50 px-6 py-5 sm:px-8 flex items-center gap-3">
+        <div className="bg-slate-50 px-4 py-5 sm:px-8 flex items-center gap-3">
           <Users className="w-6 h-6 text-slate-500" />
           <div>
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
@@ -80,7 +80,7 @@ export const FaqGlossaryAndClosing: React.FC<FaqGlossaryAndClosingProps> = ({ la
             </h2>
           </div>
         </div>
-        <div className="p-6 sm:p-8">
+        <div className="p-4 sm:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {LEADERSHIP_CONTACTS.map((contact) => (
               <div
@@ -123,7 +123,7 @@ export const FaqGlossaryAndClosing: React.FC<FaqGlossaryAndClosingProps> = ({ la
       {/* Closing CTA */}
       <section className="rounded-xl overflow-hidden bg-slate-50 text-slate-900 relative">
 
-        <div className="relative z-10 p-8 sm:p-12 text-center space-y-5">
+        <div className="relative z-10 p-5 sm:p-12 text-center space-y-5">
           <Megaphone className="w-10 h-10 text-slate-500 mx-auto" />
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
             {t(CLOSING_MESSAGE.title, lang)}
@@ -147,15 +147,6 @@ export const FaqGlossaryAndClosing: React.FC<FaqGlossaryAndClosingProps> = ({ la
             >
               {lang === "en" ? "Become a Partner" : "साझेदार बन्नुहोस्"}
             </Link>
-            <a
-              href="https://biratexpo.cim.org.np"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 bg-white hover:bg-slate-100 font-bold text-sm transition"
-            >
-              {lang === "en" ? "Official Website" : "वेबसाइट"}
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
       </section>

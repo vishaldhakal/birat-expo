@@ -143,7 +143,7 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
   section,
   lang,
   defaultOpenAll = false,
-  showDedicatedPageLink = true,
+  showDedicatedPageLink = false,
   filteredQuestions,
 }) => {
   const questions = filteredQuestions ?? section.questions;
@@ -180,7 +180,7 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
     >
       {/* Section Header */}
       <div
-        className={`bg-white border-b border-slate-200 border-l-0 ${styles.borderAccent} p-6 sm:p-8`}
+        className={`bg-white border-b border-slate-200 border-l-0 ${styles.borderAccent} p-4 sm:p-8`}
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 flex-1">
@@ -259,6 +259,9 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
         </div>
       </div>
 
+      <div className="px-4 pt-3 sm:px-8">
+        <a href="#faq-topics" className="inline-flex min-h-11 items-center text-xs font-medium text-blue-700 hover:underline">{lang === "en" ? "Back to topics" : "विषय सूचीमा फर्कनुहोस्"}</a>
+      </div>
       {/* Question index chips + Accordions */}
       <div className="p-4 sm:p-6 md:p-8 space-y-3">
         {questions.map((q) => (
