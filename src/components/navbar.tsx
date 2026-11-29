@@ -82,6 +82,25 @@ export const navItems: NavItem[] = [
     subtitleClass: "text-green-700",
   },
   {
+    title: "FAQ",
+    items: [
+      { title: "All FAQs & Official Guide", href: "/faq" },
+      { title: "Welcome, Targets & Key Dates", href: "/faq/welcome-guide" },
+      { title: "General Info, Theme & Mascot", href: "/faq/general" },
+      { title: "Learn & Work Platform FAQ", href: "/faq/learn-and-work" },
+      { title: "Startup & Entrepreneurship FAQ", href: "/faq/startup-pavilion" },
+      { title: "BIRATBAZAAR BDS Connect FAQ", href: "/faq/bds-connect" },
+      { title: "Birat Business Summit 2026 FAQ", href: "/faq/business-summit" },
+      { title: "Exhibition, Agro & MADA Auto FAQ", href: "/faq/exhibition" },
+      { title: "Goals, Impact & Measurement", href: "/faq/impact" },
+      { title: "Venue Map & Visit Planner", href: "/faq/visit-plan" },
+      { title: "Sponsors & Partners FAQ", href: "/faq/sponsors" },
+      { title: "Contacts & Digital Channels", href: "/faq/contact" },
+      { title: "Glossary & Leadership", href: "/faq/glossary" },
+      { title: "Download Official FAQ PDF", href: "/FAQ%20final.pdf" },
+    ],
+  },
+  {
     title: "Others",
     items: [
       { title: "Birat Expo'25", href: "/biratexpo-2025" },
@@ -121,15 +140,15 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center justify-end space-x-4">
+        <div className="hidden md:flex items-center justify-end space-x-2 lg:space-x-4">
           {navItems.map((item, index) => (
             <div key={index} className="relative group">
               {item.items ? (
                 <>
-                  <button className="cursor-pointer bg-white text-sm text-gray-900 font-semibold flex items-center hover:text-blue-600 transition-colors duration-200">
+                  <button className="cursor-pointer bg-white text-sm text-gray-900 font-semibold flex items-center whitespace-nowrap hover:text-blue-600 transition-colors duration-200">
                     {item.title}
                     <svg
-                      className="ml-2 h-5 w-5"
+                      className="ml-1 h-5 w-5"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 20 20"
                       fill="currentColor"
@@ -141,7 +160,7 @@ const Navbar = () => {
                       />
                     </svg>
                   </button>
-                  <div className="absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 focus:outline-none invisible group-hover:visible transition-all duration-300 opacity-0 group-hover:opacity-100">
+                  <div className="absolute right-0 mt-2 w-64 max-h-[75vh] overflow-y-auto rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 focus:outline-none invisible group-hover:visible transition-all duration-300 opacity-0 group-hover:opacity-100">
                     {item.items.map((subItem, subIndex) => (
                       <Link
                         key={subIndex}
@@ -156,7 +175,7 @@ const Navbar = () => {
               ) : (
                 <Link
                   href={item.href}
-                  className={`cursor-pointer px-4 py-2 bg-white text-sm text-gray-900 flex flex-col justify-center items-center hover:text-blue-600 transition-colors duration-200 ${
+                  className={`cursor-pointer px-2 lg:px-3 py-2 bg-white text-sm text-gray-900 flex flex-col justify-center items-center whitespace-nowrap hover:text-blue-600 transition-colors duration-200 ${
                     item.className || ""
                   }`}
                   rel={item.rel}
@@ -201,7 +220,7 @@ const Navbar = () => {
         }`}
       >
         <div
-          className={`bg-white h-full w-64 p-4 transform transition-transform duration-300 ease-in-out ${
+          className={`bg-white h-full w-64 p-4 overflow-y-auto transform transition-transform duration-300 ease-in-out ${
             isMenuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >

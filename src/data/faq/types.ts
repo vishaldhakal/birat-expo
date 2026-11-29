@@ -1,79 +1,87 @@
-export type FaqLocale = "ne" | "en";
+export type Language = "en" | "ne";
 
-export interface LocalizedText {
-  ne: string;
+export type PersonaFilter =
+  | "all"
+  | "student"
+  | "jobseeker"
+  | "startup"
+  | "sme"
+  | "chamber"
+  | "exhibitor"
+  | "sponsor";
+
+export interface BilingualText {
   en: string;
+  ne: string;
 }
 
-export type AnswerBlock =
-  | {
-      type: "paragraph";
-      text: LocalizedText;
-    }
-  | {
-      type: "list";
-      ordered?: boolean;
-      title?: LocalizedText;
-      items: LocalizedText[];
-    }
-  | {
-      type: "table";
-      caption?: LocalizedText;
-      headers: LocalizedText[];
-      rows: LocalizedText[][];
-    }
-  | {
-      type: "note";
-      variant?: "info" | "warning" | "highlight";
-      label?: LocalizedText;
-      text: LocalizedText;
-    }
-  | {
-      type: "links";
-      items: Array<{
-        label: LocalizedText;
-        value: string;
-        href: string;
-        external?: boolean;
-      }>;
-    };
+export interface FaqTable {
+  headers: BilingualText[];
+  rows: BilingualText[][];
+  caption?: BilingualText;
+}
+
+export interface FaqAnswerBlock {
+  paragraphs?: BilingualText[];
+  bullets?: BilingualText[];
+  orderedList?: BilingualText[];
+  tables?: FaqTable[];
+  note?: BilingualText;
+  afterParagraphs?: BilingualText[];
+  link?: {
+    label: BilingualText;
+    href: string;
+    external?: boolean;
+  };
+}
 
 export interface FaqQuestion {
   id: string;
-  code: LocalizedText;
-  question: LocalizedText;
-  blocks: AnswerBlock[];
+  question: BilingualText;
+  answer: FaqAnswerBlock;
 }
 
-export interface FaqSection {
-  id: string;
-  partLabel: LocalizedText;
+export interface FaqSectionMeta {
+  slug: string;
+  partLabel: BilingualText;
   partNumber: string;
-  title: LocalizedText;
-  audience: LocalizedText;
-  tagline: LocalizedText;
-  accent: "blue" | "indigo" | "emerald" | "amber" | "rose" | "cyan" | "purple" | "slate";
-  relatedHref?: string;
-  relatedLabel?: LocalizedText;
+  title: BilingualText;
+  subtitle: BilingualText;
+  audience: BilingualText;
+  tagline?: BilingualText;
+  accent: "blue" | "amber" | "indigo" | "emerald" | "cyan" | "rose" | "teal" | "sky" | "violet";
+  personas: PersonaFilter[];
+  relatedPage?: {
+    label: BilingualText;
+    href: string;
+  };
+  previewImage?: {
+    src: string;
+    alt: BilingualText;
+  };
   questions: FaqQuestion[];
 }
 
-export interface AudienceGuideItem {
-  id: string;
-  who: LocalizedText;
-  recommendedParts: LocalizedText;
-  partIds: string[];
-  visitRoute: LocalizedText;
+export interface KeyMetric {
+  value: BilingualText;
+  label: BilingualText;
 }
 
-export interface KeyDateItem {
-  date: LocalizedText;
-  event: LocalizedText;
-  refCode: string;
-  targetQuestionId: string;
+export interface PersonaRouteCard {
+  persona: PersonaFilter;
+  role: BilingualText;
+  readPart: BilingualText;
+  targetSlug: string;
 }
 
 export interface GlossaryItem {
   term: string;
-  meaning: LocalizedText;
+  meaning: BilingualText;
+}
+
+export interface LeadershipContact {
+  name: BilingualText;
+  role: BilingualText;
+  phone: string;
+  image?: string;
 }
