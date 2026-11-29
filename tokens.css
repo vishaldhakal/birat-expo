@@ -1,0 +1,12 @@
+/* FAQ booklet palette, drawn from the official guide. */
+.faq-guide {
+  --color-faq-paper: #f6f5ef;
+  --color-faq-blue: #203e88;
+  --color-faq-deep: #152858;
+  --color-faq-amber: #ffbf37;
+  --color-faq-ink: #172b50;
+  --color-faq-muted: #53617a;
+  --color-faq-white: #fff;
+  --color-faq-rule: #d5dceb;
+  --color-faq-light: #e6edfc;
+}

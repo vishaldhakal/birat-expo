@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ChevronRight,
   ChevronsDownUp,
@@ -137,6 +138,7 @@ interface FaqSectionBlockProps {
   defaultOpenAll?: boolean;
   showDedicatedPageLink?: boolean;
   filteredQuestions?: FaqQuestion[];
+  topicsHref?: string;
 }
 
 export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
@@ -145,6 +147,7 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
   defaultOpenAll = false,
   showDedicatedPageLink = false,
   filteredQuestions,
+  topicsHref = "#faq-topics",
 }) => {
   const questions = filteredQuestions ?? section.questions;
   const [openIds, setOpenIds] = useState<Record<string, boolean>>(() => {
@@ -180,10 +183,10 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
     >
       {/* Section Header */}
       <div
-        className={`bg-white border-b border-slate-200 border-l-0 ${styles.borderAccent} p-4 sm:p-8`}
+        className="faq-chapter-hero p-5 sm:p-8"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2.5 flex-1">
+          <div className="min-w-0 space-y-3 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${styles.partBadge}`}
@@ -209,7 +212,7 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
               {t(section.title, lang)}
             </h2>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+            <p className="faq-chapter-description text-sm sm:text-base leading-relaxed max-w-3xl">
               {t(section.subtitle, lang)}
             </p>
 
@@ -233,10 +236,11 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
                 )}
               </button>
 
+              {!section.relatedPage && <a href={`#q-${questions[0].id}`} className="faq-cta faq-cta-primary">{lang === "en" ? "Read the answers" : "उत्तरहरू पढ्नुहोस्"}<ChevronRight size={16} aria-hidden="true" /></a>}
               {section.relatedPage && (
                 <Link
                   href={section.relatedPage.href}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-xs ${styles.buttonBg}`}
+                  className="faq-cta faq-cta-primary"
                 >
                   {t(section.relatedPage.label, lang)}
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -255,12 +259,15 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
             </div>
           </div>
 
-
+          <figure className={`faq-chapter-art ${section.previewImage ? "faq-chapter-photo" : ""}`}>
+            <Image src={section.previewImage?.src ?? "/mascot-2026.png"} alt={section.previewImage ? t(section.previewImage.alt, lang) : ""} width={420} height={280} sizes="(max-width: 1023px) 280px, 320px" className="faq-chapter-image" />
+            <figcaption>{lang === "en" ? `CHAPTER ${section.partNumber.padStart(2, "0")}` : `भाग ${Number(section.partNumber).toLocaleString("ne-NP")}`}<span>{t(section.audience, lang)}</span></figcaption>
+          </figure>
         </div>
       </div>
 
       <div className="px-4 pt-3 sm:px-8">
-        <a href="#faq-topics" className="inline-flex min-h-11 items-center text-xs font-medium text-blue-700 hover:underline">{lang === "en" ? "Back to topics" : "विषय सूचीमा फर्कनुहोस्"}</a>
+        <a href={topicsHref} className="inline-flex min-h-11 items-center text-xs font-medium text-blue-700 hover:underline">{lang === "en" ? "Back to topics" : "विषय सूचीमा फर्कनुहोस्"}</a>
       </div>
       {/* Question index chips + Accordions */}
       <div className="p-4 sm:p-6 md:p-8 space-y-3">

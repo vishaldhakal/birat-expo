@@ -20,7 +20,7 @@ import { FaqGlossaryAndClosing } from "@/components/faq/faq-glossary-and-closing
 import { FaqSectionBlock } from "@/components/faq/faq-section-block";
 
 export default function FaqHubView() {
-  const [lang, setLang] = useState<Language>("en");
+  const [lang, setLang] = useState<Language>("ne");
   const [persona, setPersona] = useState<PersonaFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const totalQ = getTotalFaqCount();

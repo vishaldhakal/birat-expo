@@ -11,7 +11,7 @@ import { FaqGlossaryAndClosing } from "./faq-glossary-and-closing";
 import { FaqWelcomeGuide } from "./faq-welcome-guide";
 
 export function FaqSectionPageView({ slug }: { slug: string }) {
-  const [lang, setLang] = useState<Language>("en");
+  const [lang, setLang] = useState<Language>("ne");
   const index = ALL_FAQ_PAGES.findIndex(page => page.slug === slug);
   const page = ALL_FAQ_PAGES[index];
   const section = FAQ_QUESTION_SECTIONS.find(item => item.slug === slug);
@@ -21,7 +21,7 @@ export function FaqSectionPageView({ slug }: { slug: string }) {
 
   return <div lang={lang} className="min-h-screen bg-white">
     <FaqHero lang={lang} onLangChange={setLang} showSearch={false} sectionTitle={page.title} sectionSubtitle={section?.subtitle ?? page.description} />
-    <div className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+    <div id="faq-reading" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-8 md:px-8">
       <Link href="/faq" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"><ChevronLeft aria-hidden="true" className="h-4 w-4" />{lang === "en" ? "All FAQ topics" : "सबै प्रश्नोत्तर विषय"}</Link>
       <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav aria-label={lang === "en" ? "FAQ topics" : "प्रश्नोत्तर विषय"} className="lg:sticky lg:top-28">
@@ -37,7 +37,7 @@ export function FaqSectionPageView({ slug }: { slug: string }) {
         <div className="min-w-0 space-y-8">
           {slug === "welcome-guide" && <FaqWelcomeGuide lang={lang} showDedicatedLink={false} />}
           {slug === "glossary" && <FaqGlossaryAndClosing lang={lang} />}
-          {section && <FaqSectionBlock key={slug} section={section} lang={lang} showDedicatedPageLink={false} />}
+          {section && <FaqSectionBlock key={slug} section={section} lang={lang} showDedicatedPageLink={false} topicsHref="/faq#faq-topics" />}
           <nav aria-label={lang === "en" ? "Previous and next topic" : "अघिल्लो र अर्को विषय"} className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2">
             {previous ? <Link href={`/faq/${previous.slug}`} className="flex min-w-0 items-center gap-3 rounded-lg p-3 text-sm hover:bg-slate-50"><ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" /><span><span className="mb-1 block text-xs text-slate-500">{lang === "en" ? "Previous topic" : "अघिल्लो विषय"}</span>{t(previous.shortTitle, lang)}</span></Link> : <span />}
             {next && <Link href={`/faq/${next.slug}`} className="flex min-w-0 items-center justify-end gap-3 rounded-lg p-3 text-right text-sm hover:bg-slate-50"><span><span className="mb-1 block text-xs text-slate-500">{lang === "en" ? "Next topic" : "अर्को विषय"}</span>{t(next.shortTitle, lang)}</span><ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>}
