@@ -10,7 +10,6 @@ import {
   PERSONA_FILTERS,
   Language,
   PersonaFilter,
-  getTotalFaqCount,
   FaqSectionMeta,
 } from "@/data/faq";
 import { t } from "@/components/faq/faq-theme";
@@ -23,7 +22,6 @@ export default function FaqHubView() {
   const [lang, setLang] = useState<Language>("ne");
   const [persona, setPersona] = useState<PersonaFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const totalQ = getTotalFaqCount();
 
   // Filter + search
   const filteredSections: { section: FaqSectionMeta; matchedQIds: string[] }[] =
@@ -73,7 +71,7 @@ export default function FaqHubView() {
 
   return (
     <div lang={lang} className="min-h-screen bg-white">
-      <FaqHero lang={lang} onLangChange={setLang} searchQuery={searchQuery} onSearchChange={setSearchQuery} totalQuestions={totalQ} />
+      <FaqHero lang={lang} onLangChange={setLang} />
       <div className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-12">
         <div id="faq-topics" className="scroll-mt-28 mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -87,6 +85,7 @@ export default function FaqHubView() {
             </select>
           </label>
         </div>
+        <input type="search" aria-label={lang === "en" ? "Search FAQ" : "प्रश्नोत्तर खोज्नुहोस्"} value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder={lang === "en" ? "Search questions…" : "प्रश्न खोज्नुहोस्…"} className="mb-6 w-full rounded-lg border border-slate-200 px-4 py-3 text-sm" />
         {hasFilters && <button type="button" onClick={() => { setSearchQuery(""); setPersona("all"); }} className="mb-6 text-sm font-medium text-slate-600 underline underline-offset-4">{lang === "en" ? "Clear filters" : "फिल्टर हटाउनुहोस्"}</button>}
         {!searchQuery.trim() && <nav aria-label={lang === "en" ? "FAQ topics" : "प्रश्नोत्तर विषय"} className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {visiblePages.map(entry => <a key={entry.slug} href={`#section-${entry.slug}`} className="group flex min-w-0 items-center gap-3 border-t border-slate-200 py-4 sm:py-5 hover:bg-blue-50/50">

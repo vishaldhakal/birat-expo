@@ -83,22 +83,7 @@ export const navItems: NavItem[] = [
   },
   {
     title: "FAQ",
-    items: [
-      { title: "All FAQs & Official Guide", href: "/faq" },
-      { title: "Welcome, Targets & Key Dates", href: "/faq#section-welcome-guide" },
-      { title: "General Info, Theme & Mascot", href: "/faq#section-general" },
-      { title: "Learn & Work Platform FAQ", href: "/faq#section-learn-and-work" },
-      { title: "Startup & Entrepreneurship FAQ", href: "/faq#section-startup-pavilion" },
-      { title: "BIRATBAZAAR BDS Connect FAQ", href: "/faq#section-bds-connect" },
-      { title: "Birat Business Summit 2026 FAQ", href: "/faq#section-business-summit" },
-      { title: "Exhibition, Agro & MADA Auto FAQ", href: "/faq#section-exhibition" },
-      { title: "Goals, Impact & Measurement", href: "/faq#section-impact" },
-      { title: "Venue Map & Visit Planner", href: "/faq#section-visit-plan" },
-      { title: "Sponsors & Partners FAQ", href: "/faq#section-sponsors" },
-      { title: "Contacts & Digital Channels", href: "/faq#section-contact" },
-      { title: "Glossary & Leadership", href: "/faq#section-glossary" },
-      { title: "Download Official FAQ PDF", href: "/FAQ%20final.pdf" },
-    ],
+    href: "/faq",
   },
   {
     title: "Others",
@@ -242,7 +227,7 @@ const Navbar = () => {
           </button>
           {navItems.map((item, index) => (
             <div key={index} className="mb-4">
-              <h3 className="font-semibold mb-2 text-gray-900">{item.title}</h3>
+              {item.items && <h3 className="font-semibold mb-2 text-gray-900">{item.title}</h3>}
               {item.items ? (
                 <ul className="pl-4">
                   {item.items.map((subItem, subIndex) => (
@@ -259,6 +244,7 @@ const Navbar = () => {
               ) : (
                 <Link
                   href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
                   className={`cursor-pointer text-sm text-gray-600 hover:text-blue-600 transition-colors duration-200 ${
                     item.className || ""
                   }`}

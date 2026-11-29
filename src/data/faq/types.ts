@@ -56,6 +56,7 @@ export interface FaqSectionMeta {
     href: string;
   };
   previewImage?: {
+    fit?: "cover" | "contain";
     src: string;
     alt: BilingualText;
   };

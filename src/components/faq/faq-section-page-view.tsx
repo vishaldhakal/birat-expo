@@ -20,7 +20,7 @@ export function FaqSectionPageView({ slug }: { slug: string }) {
   const next = ALL_FAQ_PAGES[index + 1];
 
   return <div lang={lang} className="min-h-screen bg-white">
-    <FaqHero lang={lang} onLangChange={setLang} showSearch={false} sectionTitle={page.title} sectionSubtitle={section?.subtitle ?? page.description} />
+    <FaqHero lang={lang} onLangChange={setLang} sectionTitle={page.title} />
     <div id="faq-reading" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-8 md:px-8">
       <Link href="/faq" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-900"><ChevronLeft aria-hidden="true" className="h-4 w-4" />{lang === "en" ? "All FAQ topics" : "सबै प्रश्नोत्तर विषय"}</Link>
       <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
