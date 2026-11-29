@@ -28,7 +28,7 @@ export function FaqHero({ lang, onLangChange, sectionTitle }: FaqHeroProps) {
           </div>
         </div>
         <div className="faq-cover-art">
-          <Image src="/mascot-2026.png" alt={lang === "en" ? "Birat Expo dolphin mascot welcomes you" : "तपाईँलाई स्वागत गर्दै बिराट एक्स्पोको डल्फिन मस्कट"} width={516} height={484} priority className="faq-cover-mascot" sizes="(max-width: 767px) 220px, 300px" />
+          <Image src="/biratmascot.png" alt={lang === "en" ? "Birat Expo dolphin mascot welcomes you" : "तपाईँलाई स्वागत गर्दै बिराट एक्स्पोको डल्फिन मस्कट"} width={516} height={484} priority className="faq-cover-mascot" sizes="(max-width: 767px) 220px, 300px" />
         </div>
       </div>
     </div>

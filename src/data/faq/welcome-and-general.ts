@@ -423,7 +423,7 @@ export const PART_1_GENERAL: FaqSectionMeta = {
   accent: "blue",
   personas: ["all", "student", "jobseeker", "startup", "sme", "chamber", "exhibitor", "sponsor"],
   previewImage: {
-    src: "/mascot-2026.png",
+    src: "/biratmascot.png",
     fit: "contain",
     alt: {
       en: "Asha — Gangetic Dolphin Official Mascot of Birat Expo 2026",

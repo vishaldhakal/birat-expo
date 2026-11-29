@@ -260,7 +260,7 @@ export const FaqSectionBlock: React.FC<FaqSectionBlockProps> = ({
           </div>
 
           <figure className={`faq-chapter-art ${section.previewImage && section.previewImage.fit !== "contain" ? "faq-chapter-photo" : ""}`}>
-            <Image src={section.previewImage?.src ?? "/mascot-2026.png"} alt={section.previewImage ? t(section.previewImage.alt, lang) : ""} width={420} height={280} sizes="(max-width: 1023px) 280px, 320px" className="faq-chapter-image" />
+            <Image src={section.previewImage?.src ?? "/biratmascot.png"} alt={section.previewImage ? t(section.previewImage.alt, lang) : ""} width={420} height={280} sizes="(max-width: 1023px) 280px, 320px" className="faq-chapter-image" />
             <figcaption>{lang === "en" ? `CHAPTER ${section.partNumber.padStart(2, "0")}` : `भाग ${Number(section.partNumber).toLocaleString("ne-NP")}`}<span>{t(section.audience, lang)}</span></figcaption>
           </figure>
         </div>
