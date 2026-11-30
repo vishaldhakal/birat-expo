@@ -603,6 +603,29 @@ export default function BdsPavilionView() {
           </div>
         </section>
 
+        <section aria-label="BDS Connect pavilion overview" className=" py-10 sm:py-14 border-b border-slate-200/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <figure>
+              <a
+                href="/bds-pavilion.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View the full-size BDS Connect pavilion guide (opens in a new tab)"
+                className="block overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs "
+              >
+                <Image
+                  src="/bds-pavilion.jpg"
+                  alt="BIRATBAZAAR BDS Connect Pavilion guide showing the pavilion layout, nine business service zones, intended visitors, expo targets, and ecosystem partners."
+                  width={10800}
+                  height={7200}
+                  sizes="(max-width: 1280px) 100vw, 1216px"
+                  className="w-full h-auto"
+                />
+              </a>
+            </figure>
+          </div>
+        </section>
+
         {/* HOW IT WORKS SECTION */}
         <section id="how" className="py-16 sm:py-20 bg-white border-b border-slate-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1128,11 +1151,10 @@ export default function BdsPavilionView() {
                         setErrors({});
                         setServerError(null);
                       }}
-                      className={`px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all duration-150 flex items-center gap-2 ${
-                        track === "business"
-                          ? "bg-[#274EA3] text-white shadow-md"
-                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                      }`}
+                      className={`px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all duration-150 flex items-center gap-2 ${track === "business"
+                        ? "bg-[#274EA3] text-white shadow-md"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        }`}
                     >
                       <Building2 className="w-4 h-4" />
                       I run a business
@@ -1146,11 +1168,10 @@ export default function BdsPavilionView() {
                         setErrors({});
                         setServerError(null);
                       }}
-                      className={`px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all duration-150 flex items-center gap-2 ${
-                        track === "provider"
-                          ? "bg-[#274EA3] text-white shadow-md"
-                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                      }`}
+                      className={`px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold transition-all duration-150 flex items-center gap-2 ${track === "provider"
+                        ? "bg-[#274EA3] text-white shadow-md"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        }`}
                     >
                       <Briefcase className="w-4 h-4" />
                       I am a service provider
@@ -1187,11 +1208,10 @@ export default function BdsPavilionView() {
                             return (
                               <label
                                 key={item.val}
-                                className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
-                                  checked
-                                    ? "border-[#274EA3] bg-blue-50/50 shadow-sm"
-                                    : "border-slate-200 bg-white hover:bg-slate-50"
-                                }`}
+                                className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${checked
+                                  ? "border-[#274EA3] bg-blue-50/50 shadow-sm"
+                                  : "border-slate-200 bg-white hover:bg-slate-50"
+                                  }`}
                               >
                                 <input
                                   type="checkbox"
@@ -1232,9 +1252,8 @@ export default function BdsPavilionView() {
                                 setBName(e.target.value);
                                 if (errors.name) setErrors({ ...errors, name: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.name ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.name ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="e.g. Ramesh Karki"
                             />
                             {errors.name && <p className="text-red-600 text-xs mt-1">{errors.name}</p>}
@@ -1251,9 +1270,8 @@ export default function BdsPavilionView() {
                                 setBPhone(e.target.value);
                                 if (errors.phone) setErrors({ ...errors, phone: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.phone ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.phone ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="98XXXXXXXX"
                             />
                             {errors.phone && <p className="text-red-600 text-xs mt-1">{errors.phone}</p>}
@@ -1270,9 +1288,8 @@ export default function BdsPavilionView() {
                                 setBEmail(e.target.value);
                                 if (errors.email) setErrors({ ...errors, email: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.email ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.email ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="you@example.com"
                             />
                             {errors.email && <p className="text-red-600 text-xs mt-1">{errors.email}</p>}
@@ -1312,9 +1329,8 @@ export default function BdsPavilionView() {
                                 setBBusiness(e.target.value);
                                 if (errors.business) setErrors({ ...errors, business: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.business ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.business ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="e.g. Thapa Agro Pvt. Ltd."
                             />
                             {errors.business && <p className="text-red-600 text-xs mt-1">{errors.business}</p>}
@@ -1330,9 +1346,8 @@ export default function BdsPavilionView() {
                                 setBDistrict(e.target.value);
                                 if (errors.district) setErrors({ ...errors, district: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.district ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.district ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                             >
                               <option value="">Choose district…</option>
                               {DISTRICTS.map((d) => (
@@ -1354,9 +1369,8 @@ export default function BdsPavilionView() {
                                 setBSector(e.target.value);
                                 if (errors.sector) setErrors({ ...errors, sector: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.sector ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.sector ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                             >
                               <option value="">Choose sector…</option>
                               {SECTORS.map((s) => (
@@ -1378,9 +1392,8 @@ export default function BdsPavilionView() {
                                 setBRegistered(e.target.value);
                                 if (errors.registered) setErrors({ ...errors, registered: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.registered ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.registered ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                             >
                               <option value="">Choose…</option>
                               <option value="Yes">Yes</option>
@@ -1558,9 +1571,8 @@ export default function BdsPavilionView() {
                               setBConsent(e.target.checked);
                               if (errors.consent) setErrors({ ...errors, consent: "" });
                             }}
-                            className={`mt-1 w-4 h-4 text-[#274EA3] rounded border-slate-300 focus:ring-[#274EA3] ${
-                              errors.consent ? "border-red-500" : ""
-                            }`}
+                            className={`mt-1 w-4 h-4 text-[#274EA3] rounded border-slate-300 focus:ring-[#274EA3] ${errors.consent ? "border-red-500" : ""
+                              }`}
                           />
                           <span className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                             I agree that CIM may store these details and contact me about the Business Clinic and the
@@ -1609,9 +1621,8 @@ export default function BdsPavilionView() {
                                 setPOrg(e.target.value);
                                 if (errors.org) setErrors({ ...errors, org: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.org ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.org ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="e.g. Apex Legal & Consulting"
                             />
                             {errors.org && <p className="text-red-600 text-xs mt-1">{errors.org}</p>}
@@ -1628,9 +1639,8 @@ export default function BdsPavilionView() {
                                 setPName(e.target.value);
                                 if (errors.name) setErrors({ ...errors, name: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.name ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.name ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="Full name"
                             />
                             {errors.name && <p className="text-red-600 text-xs mt-1">{errors.name}</p>}
@@ -1647,9 +1657,8 @@ export default function BdsPavilionView() {
                                 setPPhone(e.target.value);
                                 if (errors.phone) setErrors({ ...errors, phone: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.phone ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.phone ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="98XXXXXXXX"
                             />
                             {errors.phone && <p className="text-red-600 text-xs mt-1">{errors.phone}</p>}
@@ -1666,9 +1675,8 @@ export default function BdsPavilionView() {
                                 setPEmail(e.target.value);
                                 if (errors.email) setErrors({ ...errors, email: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.email ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.email ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                               placeholder="contact@consulting.np"
                             />
                             {errors.email && <p className="text-red-600 text-xs mt-1">{errors.email}</p>}
@@ -1684,9 +1692,8 @@ export default function BdsPavilionView() {
                                 setPDistrict(e.target.value);
                                 if (errors.district) setErrors({ ...errors, district: "" });
                               }}
-                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${
-                                errors.district ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
-                              }`}
+                              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E19F1F] ${errors.district ? "border-red-500 bg-red-50/20 field-error" : "border-slate-300 bg-white"
+                                }`}
                             >
                               <option value="">Choose district…</option>
                               {DISTRICTS.map((d) => (
@@ -1806,9 +1813,8 @@ export default function BdsPavilionView() {
                               setPConsent(e.target.checked);
                               if (errors.consent) setErrors({ ...errors, consent: "" });
                             }}
-                            className={`mt-1 w-4 h-4 text-[#274EA3] rounded border-slate-300 focus:ring-[#274EA3] ${
-                              errors.consent ? "border-red-500" : ""
-                            }`}
+                            className={`mt-1 w-4 h-4 text-[#274EA3] rounded border-slate-300 focus:ring-[#274EA3] ${errors.consent ? "border-red-500" : ""
+                              }`}
                           />
                           <span className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                             I agree that CIM may store these details, contact me about the BDS network, and list my
