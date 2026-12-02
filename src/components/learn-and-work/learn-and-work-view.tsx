@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { createBooking } from "@/api/learnAndWork";
+import { createBooking, useGetLearnAndWorkSessions } from "@/api/learnAndWork";
 import { DAYS as API_DAYS, generateRef } from "@/constants/learnAndWork";
 
 // Data types and constants
@@ -43,6 +43,22 @@ export default function LearnAndWorkView() {
   );
   const [selectedDayIndex, setSelectedDayIndex] = useState<number | null>(null);
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+
+  const selectedZoneTitle =
+    selectedZoneIndex !== null ? ZONES[selectedZoneIndex]?.title : undefined;
+  const selectedFullDate =
+    selectedDayIndex !== null ? EXPO_DAYS[selectedDayIndex]?.fullDate : undefined;
+
+  const { slots: sessionSlots, isLoading: sessionsLoading } =
+    useGetLearnAndWorkSessions(selectedZoneTitle, selectedFullDate);
+
+  useEffect(() => {
+    if (!selectedSlotId || sessionSlots.length === 0) return;
+    const match = sessionSlots.find((s) => s.code === selectedSlotId);
+    if (match && !match.is_available) {
+      setSelectedSlotId(null);
+    }
+  }, [sessionSlots, selectedSlotId]);
 
   // Form fields
   const [formData, setFormData] = useState<BookingFormData>({
@@ -181,8 +197,8 @@ export default function LearnAndWorkView() {
     }
 
     const countNum = parseInt(formData.count, 10);
-    if (isNaN(countNum) || countNum < 15 || countNum > 20) {
-      newErrors.count = "Session size is strictly 15 to 20 students.";
+    if (isNaN(countNum) || countNum < 10 || countNum > 20) {
+      newErrors.count = "Session size is strictly 10 to 20 students.";
     }
 
     setErrors(newErrors);
@@ -348,6 +364,8 @@ export default function LearnAndWorkView() {
         selectedZoneIndex={selectedZoneIndex}
         selectedDayIndex={selectedDayIndex}
         selectedSlotId={selectedSlotId}
+        sessionSlots={sessionSlots}
+        sessionsLoading={sessionsLoading}
         formData={formData}
         errors={errors}
         isSubmitting={isSubmitting}

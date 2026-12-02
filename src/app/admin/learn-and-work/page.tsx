@@ -1,6 +1,7 @@
 "use client";
 
 import LearnAndWorkAdminTable from "@/components/learn-and-work-admin-table";
+import LearnAndWorkSlotAvailability from "@/components/learn-and-work-slot-availability";
 import Link from "next/link";
 import { ArrowLeft, Plus, ExternalLink } from "lucide-react";
 
@@ -51,6 +52,9 @@ export default function LearnAndWorkAdminPage() {
             </Link>
           </div>
         </div>
+
+        {/* Session Slot Availability Management */}
+        <LearnAndWorkSlotAvailability />
 
         {/* Learn & Work Table with Filters and Management */}
         <LearnAndWorkAdminTable />

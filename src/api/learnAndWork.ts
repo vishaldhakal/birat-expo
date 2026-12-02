@@ -166,3 +166,112 @@ export function useGetLearnAndWorkBookings(filters?: {
 
   return memoizedValue;
 }
+
+export type SessionSlot = {
+  code: "A" | "B" | "C";
+  session: string;
+  time: string;
+  capacity: string;
+  is_available: boolean;
+  is_closed: boolean;
+  is_booked: boolean;
+  status: "Available" | "Closed" | "Booked";
+};
+
+export type SessionsResponse = {
+  zone: string;
+  date: string;
+  slots: SessionSlot[];
+};
+
+export type SlotAvailabilityItem = {
+  id: number;
+  zone: string;
+  date: string;
+  time: string;
+  is_available: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export function useGetLearnAndWorkSessions(zone?: string, date?: string) {
+  const shouldFetch = Boolean(zone && date);
+  const url = shouldFetch
+    ? `${LEARN_AND_WORK_API_BASE_URL}/api/learn-and-work/sessions/?zone=${encodeURIComponent(
+        zone!,
+      )}&date=${encodeURIComponent(date!)}`
+    : null;
+
+  const { data, error, isLoading, isValidating, mutate } =
+    useSWR<SessionsResponse>(url, fetcher, {
+      revalidateOnFocus: true,
+      dedupingInterval: 2000,
+    });
+
+  return {
+    slots: data?.slots || [],
+    isLoading,
+    isValidating,
+    error,
+    mutate,
+  };
+}
+
+export const closeSlot = async (
+  zone: string,
+  date: string,
+  time: string,
+): Promise<SlotAvailabilityItem> => {
+  const listUrl = `${LEARN_AND_WORK_API_BASE_URL}/api/learn-and-work/slot-availability/?zone=${encodeURIComponent(
+    zone,
+  )}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}`;
+
+  const listRes = await axios.get(listUrl, { headers: getHeaders() });
+  const existing = listRes.data;
+  const row: SlotAvailabilityItem | undefined = Array.isArray(existing)
+    ? existing[0]
+    : existing?.results?.[0];
+
+  if (row?.id) {
+    const patchRes = await axios.patch<SlotAvailabilityItem>(
+      `${LEARN_AND_WORK_API_BASE_URL}/api/learn-and-work/slot-availability/${row.id}/`,
+      { is_available: false },
+      { headers: getHeaders() },
+    );
+    return patchRes.data;
+  }
+
+  const postRes = await axios.post<SlotAvailabilityItem>(
+    `${LEARN_AND_WORK_API_BASE_URL}/api/learn-and-work/slot-availability/`,
+    { zone, date, time, is_available: false },
+    { headers: getHeaders() },
+  );
+  return postRes.data;
+};
+
+export const reopenSlot = async (
+  zone: string,
+  date: string,
+  time: string,
+): Promise<SlotAvailabilityItem> => {
+  const listUrl = `${LEARN_AND_WORK_API_BASE_URL}/api/learn-and-work/slot-availability/?zone=${encodeURIComponent(
+    zone,
+  )}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}`;
+
+  const listRes = await axios.get(listUrl, { headers: getHeaders() });
+  const existing = listRes.data;
+  const row: SlotAvailabilityItem | undefined = Array.isArray(existing)
+    ? existing[0]
+    : existing?.results?.[0];
+
+  if (!row?.id) {
+    throw new Error("No closed slot override found to reopen.");
+  }
+
+  const patchRes = await axios.patch<SlotAvailabilityItem>(
+    `${LEARN_AND_WORK_API_BASE_URL}/api/learn-and-work/slot-availability/${row.id}/`,
+    { is_available: true },
+    { headers: getHeaders() },
+  );
+  return patchRes.data;
+};

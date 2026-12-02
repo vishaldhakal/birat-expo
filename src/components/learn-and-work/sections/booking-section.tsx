@@ -1,6 +1,7 @@
 import React, { forwardRef } from "react";
 import { Users, CheckCircle2, ArrowRight, Info } from "lucide-react";
 import { ZoneData, TimeSlot, ExpoDay, BookingFormData, SubmittedBooking } from "../types";
+import { SessionSlot } from "@/api/learnAndWork";
 import { BookingResultCard } from "./booking-result-card";
 
 interface BookingSectionProps {
@@ -10,6 +11,8 @@ interface BookingSectionProps {
   selectedZoneIndex: number | null;
   selectedDayIndex: number | null;
   selectedSlotId: string | null;
+  sessionSlots?: SessionSlot[];
+  sessionsLoading?: boolean;
   formData: BookingFormData;
   errors: Record<string, string>;
   isSubmitting: boolean;
@@ -34,6 +37,8 @@ export const BookingSection = forwardRef<HTMLDivElement, BookingSectionProps>(
       selectedZoneIndex,
       selectedDayIndex,
       selectedSlotId,
+      sessionSlots,
+      sessionsLoading,
       formData,
       errors,
       isSubmitting,
@@ -78,7 +83,7 @@ export const BookingSection = forwardRef<HTMLDivElement, BookingSectionProps>(
             <div className="text-sm leading-relaxed space-y-1">
               <h4 className="font-bold text-amber-950 text-base">Group Participation Guidelines:</h4>
               <p>
-                Each session hosts strictly <strong>one group of 15 to 20 students</strong>{" "}
+                Each session hosts strictly <strong>one group of 10 to 20 students</strong>{" "}
                 accompanied by a teacher or chaperone. Sessions run for 2 hours daily:{" "}
                 <span className="font-semibold">9:30–11:30 AM</span>,{" "}
                 <span className="font-semibold">12:00–2:00 PM</span>, and{" "}
@@ -198,6 +203,9 @@ export const BookingSection = forwardRef<HTMLDivElement, BookingSectionProps>(
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {timeSlots.map((slot) => {
                   const isSelected = selectedSlotId === slot.id;
+                  const liveSlot = sessionSlots?.find((s) => s.code === slot.id);
+                  const status = liveSlot?.status ?? "Available";
+                  const isDisabled = liveSlot ? !liveSlot.is_available : false;
                   const refCode =
                     selectedZoneIndex !== null && selectedDayIndex !== null
                       ? getReferenceCode(selectedZoneIndex, selectedDayIndex, slot.id)
@@ -207,11 +215,14 @@ export const BookingSection = forwardRef<HTMLDivElement, BookingSectionProps>(
                     <button
                       type="button"
                       key={slot.id}
+                      disabled={isDisabled || sessionsLoading}
                       onClick={() => onSelectSlotId(slot.id)}
                       className={`p-4 rounded-2xl border text-left transition-all ${
-                        isSelected
-                          ? "bg-slate-900 text-white border-slate-900 shadow-md ring-2 ring-slate-400"
-                          : "bg-slate-50 text-slate-800 hover:bg-slate-100 border-slate-200"
+                        isDisabled
+                          ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-75"
+                          : isSelected
+                            ? "bg-slate-900 text-white border-slate-900 shadow-md ring-2 ring-slate-400"
+                            : "bg-slate-50 text-slate-800 hover:bg-slate-100 border-slate-200"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
@@ -220,10 +231,18 @@ export const BookingSection = forwardRef<HTMLDivElement, BookingSectionProps>(
                         </span>
                         <span
                           className={`text-xs px-2 py-0.5 rounded-full ${
-                            isSelected ? "bg-white/20 text-white" : "bg-emerald-100 text-emerald-800"
+                            sessionsLoading
+                              ? "bg-slate-200 text-slate-500"
+                              : status === "Closed"
+                                ? "bg-red-100 text-red-700"
+                                : status === "Booked"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : isSelected
+                                    ? "bg-white/20 text-white"
+                                    : "bg-emerald-100 text-emerald-800"
                           }`}
                         >
-                          Available
+                          {sessionsLoading ? "Checking..." : status}
                         </span>
                       </div>
                       <span className="block text-base font-bold">{slot.time}</span>
@@ -232,7 +251,7 @@ export const BookingSection = forwardRef<HTMLDivElement, BookingSectionProps>(
                           isSelected ? "text-slate-300" : "text-slate-500"
                         }`}
                       >
-                        1 Group (15-20 students)
+                        1 Group (10-20 students)
                       </span>
                       {refCode && (
                         <span
