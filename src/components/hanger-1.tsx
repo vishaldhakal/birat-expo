@@ -97,7 +97,7 @@ const Hanger1: React.FC<HangerOneProps> = ({
             isClickable = false;
             tooltipContent = "";
           } else if (isSelected) {
-            color = "#00ff00";
+            color = "#2563EB";
           } else if (isPrime1) {
             color = "#f5aeae";
           } else if (isPrime2) {

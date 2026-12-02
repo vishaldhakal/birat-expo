@@ -63,7 +63,7 @@ const Hanger1Page = () => {
     { color: "#f3efa3", label: "Prime" },
     { color: "#C2410C", label: "Reserved" },
     { color: "#16A34A", label: "Booked" },
-    { color: "#00ff00", label: "Selected" },
+    { color: "#2563EB", label: "Selected" },
   ];
 
   const onAvailableStallClick = useCallback((stallId: string) => {

@@ -10,7 +10,7 @@ const legendItems = [
   { color: "#fccc65", label: "Available (A)" },
   { color: "#16A34A", label: "Booked" },
   { color: "#C2410C", label: "Reserved" },
-  { color: "#00ff00", label: "Selected" },
+  { color: "#2563EB", label: "Selected" },
 ];
 
 type StallInfo = {

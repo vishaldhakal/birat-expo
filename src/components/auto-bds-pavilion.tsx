@@ -75,7 +75,7 @@ const AutoBDSPavilion: React.FC<AutoBDSPavilionProps> = ({
               isClickable = false;
               tooltipContent = `Reserved — ${reserved.companyName || `Stall ${stall.id}`}`;
             } else if (isSelected) {
-              color = "#00ff00";
+              color = "#2563EB";
             }
 
             return (

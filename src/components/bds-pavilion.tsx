@@ -145,7 +145,7 @@ const BDSPavilion: React.FC<BDSPRops> = ({
               isClickable = false;
               tooltipContent = "";
             } else if (isSelected) {
-              color = "#00ff00";
+              color = "#2563EB";
             } else if (cyanStalls.has(stall.id)) {
               color = "#38bdf8"; // Cyan blue corner accent
             } else if (isPrime1) {

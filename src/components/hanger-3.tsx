@@ -118,7 +118,7 @@ const Hanger3: React.FC<HangerOneProps> = ({
           updateStallColorAndCursor(
             svg,
             clipPathId,
-            selectedStalls.includes(clipPathId) ? "#00ff00" : defaultColor,
+            selectedStalls.includes(clipPathId) ? "#2563EB" : defaultColor,
             isClickable ? "pointer" : "not-allowed",
             1
           );
@@ -189,7 +189,7 @@ const Hanger3: React.FC<HangerOneProps> = ({
         );
       } else if (primeStallsSet.has(clipPathId)) {
         const color = selectedStalls.includes(clipPathId)
-          ? "#00ff00"
+          ? "#2563EB"
           : primeStallsType1.includes(clipPathId)
           ? "#f5aeae"
           : "#f3efa3";
@@ -201,7 +201,7 @@ const Hanger3: React.FC<HangerOneProps> = ({
         updateStallColorAndCursor(svg, clipPathId, "#26abe2", "not-allowed");
       } else {
         const defaultColor = selectedStalls.includes(clipPathId)
-          ? "#00ff00"
+          ? "#2563EB"
           : "#fff";
         updateStallColorAndCursor(svg, clipPathId, defaultColor, "pointer");
         setStallInteraction(svg, clipPathId, defaultColor, true, false);

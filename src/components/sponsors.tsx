@@ -100,7 +100,7 @@ const Sponsors: React.FC<SponsorsProps> = ({
                 reserved.companyName?.trim() ||
                 `Stall ${stall.id}`;
             } else if (isSelected) {
-              color = "#22C55E";
+              color = "#2563EB";
             }
 
             return (

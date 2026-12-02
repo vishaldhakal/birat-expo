@@ -28,7 +28,7 @@ const FoodPage = () => {
     { color: "#6fbe49", label: "Food Stalls" },
     { color: "#C2410C", label: "Reserved" },
     { color: "#16A34A", label: "Booked" },
-    { color: "#00ff00", label: "Selected" },
+    { color: "#2563EB", label: "Selected" },
   ];
 
   const isLoading = stallTypeDataLoading;

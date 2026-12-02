@@ -79,7 +79,7 @@ const Food: React.FC<FoodProps> = ({
               reserved.companyName || `Food Stall ${stall.id}`
             } - Rs. ${stallPrice.toLocaleString()}`;
           } else if (isSelected) {
-            color = "#00ff00";
+            color = "#2563EB";
           }
 
           return (
