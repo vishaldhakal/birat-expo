@@ -65,14 +65,14 @@ const Food: React.FC<FoodProps> = ({
           let tooltipContent = `Food Stall ${stall.id} - Rs. ${stallPrice.toLocaleString()}`;
 
           if (booked) {
-            color = "#fb2e01";
+            color = "#16A34A";
             cursor = "not-allowed";
             isClickable = false;
             tooltipContent = `${
               booked.companyName || `Food Stall ${stall.id}`
             } - Rs. ${stallPrice.toLocaleString()}`;
           } else if (reserved) {
-            color = "#fb2e01";
+            color = "#C2410C";
             cursor = "not-allowed";
             isClickable = false;
             tooltipContent = `${

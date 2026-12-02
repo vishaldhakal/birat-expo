@@ -61,7 +61,7 @@ export const sponsorStallsData = [
 const legend = [
   { color: "#E879B0", label: "Available" },
   { color: "#22C55E", label: "Selected" },
-  { color: "#EF4444", label: "Booked" },
+  { color: "#16A34A", label: "Booked" },
 ];
 
 export const SPONSOR_TIERS = [
@@ -482,7 +482,7 @@ const SponsorBookingForm: React.FC<SponsorBookingFormProps> = ({
                   let tooltip = `Stall ${stall.id} — Available`;
 
                   if (booked) {
-                    color = "#EF4444";
+                    color = "#16A34A";
                     cursor = "not-allowed";
                     isClickable = false;
                     tooltip = booked.company_name?.trim() || `Stall ${stall.id}`;

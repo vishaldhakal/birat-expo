@@ -168,21 +168,21 @@ const Hanger3: React.FC<HangerOneProps> = ({
       if (!clipPathId) return;
 
       if (reservedStallIds.has(clipPathId)) {
-        updateStallColorAndCursor(svg, clipPathId, "#fb2e01", "not-allowed");
+        updateStallColorAndCursor(svg, clipPathId, "#C2410C", "not-allowed");
         setStallInteraction(
           svg,
           clipPathId,
-          "#fb2e01",
+          "#C2410C",
           false,
           false,
           reservedStalls.find((s) => s.id === clipPathId)?.companyName
         );
       } else if (bookedStallIds.has(clipPathId)) {
-        updateStallColorAndCursor(svg, clipPathId, "#fb2e01", "not-allowed");
+        updateStallColorAndCursor(svg, clipPathId, "#16A34A", "not-allowed");
         setStallInteraction(
           svg,
           clipPathId,
-          "#fb2e01",
+          "#16A34A",
           false,
           false,
           bookedStalls.find((s) => s.id === clipPathId)?.companyName

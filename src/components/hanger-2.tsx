@@ -77,12 +77,12 @@ const Hanger2: React.FC<HangerOneProps> = ({
           let tooltipContent = `Stall ${stall.id}- Rs. ${stallPrice.toLocaleString()}`;
 
           if (reserved) {
-            color = "#fb2e01";
+            color = "#C2410C";
             cursor = "not-allowed";
             isClickable = false;
             tooltipContent = reserved.companyName || `Stall ${stall.id}`;
           } else if (booked) {
-            color = "#fb2e01";
+            color = "#16A34A";
             cursor = "not-allowed";
             isClickable = false;
             tooltipContent = booked.companyName || `Stall ${stall.id}`;

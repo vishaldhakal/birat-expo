@@ -26,8 +26,8 @@ const FoodPage = () => {
 
   const legendItemsFood = [
     { color: "#6fbe49", label: "Food Stalls" },
-    { color: "#fb2e01", label: "Reserved" },
-    { color: "#fb2e01", label: "Booked" },
+    { color: "#C2410C", label: "Reserved" },
+    { color: "#16A34A", label: "Booked" },
     { color: "#00ff00", label: "Selected" },
   ];
 

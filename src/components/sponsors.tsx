@@ -84,7 +84,7 @@ const Sponsors: React.FC<SponsorsProps> = ({
               : `Stall ${stall.id}`;
 
             if (booked) {
-              color = "#EF4444";
+              color = "#16A34A";
               cursor = "not-allowed";
               isClickable = false;
               tooltipContent =
@@ -92,7 +92,7 @@ const Sponsors: React.FC<SponsorsProps> = ({
                 booked.companyName?.trim() ||
                 `Stall ${stall.id}`;
             } else if (reserved) {
-              color = "#EF4444";
+              color = "#C2410C";
               cursor = "not-allowed";
               isClickable = false;
               tooltipContent =

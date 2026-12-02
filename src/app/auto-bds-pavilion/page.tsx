@@ -8,8 +8,8 @@ import { StallTypeData } from "@/types/stall";
 
 const legendItems = [
   { color: "#fccc65", label: "Available (A)" },
-  { color: "#fb2e01", label: "Booked" },
-  { color: "#fb2e01", label: "Reserved" },
+  { color: "#16A34A", label: "Booked" },
+  { color: "#C2410C", label: "Reserved" },
   { color: "#00ff00", label: "Selected" },
 ];
 

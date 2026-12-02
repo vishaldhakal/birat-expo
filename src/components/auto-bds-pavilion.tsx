@@ -65,12 +65,12 @@ const AutoBDSPavilion: React.FC<AutoBDSPavilionProps> = ({
             let tooltipContent = `Auto Pavilion Stall ${stall.id} - Rs. ${stallPrice.toLocaleString()}`;
 
             if (booked) {
-              color = "#fb2e01";
+              color = "#16A34A";
               cursor = "not-allowed";
               isClickable = false;
               tooltipContent = `Booked — ${booked.companyName || `Stall ${stall.id}`}`;
             } else if (reserved) {
-              color = "#fb2e01";
+              color = "#C2410C";
               cursor = "not-allowed";
               isClickable = false;
               tooltipContent = `Reserved — ${reserved.companyName || `Stall ${stall.id}`}`;
