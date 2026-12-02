@@ -77,7 +77,7 @@ const Hanger2: React.FC<HangerOneProps> = ({
           let tooltipContent = `Stall ${stall.id}- Rs. ${stallPrice.toLocaleString()}`;
 
           if (reserved) {
-            color = "#ffcc00";
+            color = "#fb2e01";
             cursor = "not-allowed";
             isClickable = false;
             tooltipContent = reserved.companyName || `Stall ${stall.id}`;

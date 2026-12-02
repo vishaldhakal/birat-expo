@@ -92,7 +92,7 @@ const Sponsors: React.FC<SponsorsProps> = ({
                 booked.companyName?.trim() ||
                 `Stall ${stall.id}`;
             } else if (reserved) {
-              color = "#EAB308";
+              color = "#EF4444";
               cursor = "not-allowed";
               isClickable = false;
               tooltipContent =

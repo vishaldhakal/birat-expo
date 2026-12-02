@@ -125,7 +125,7 @@ const BDSPavilion: React.FC<BDSPRops> = ({
             let tooltipContent = `Stall ${stall.id}- Rs. ${stallPrice.toLocaleString()}`;
 
             if (reserved) {
-              color = "#ffcc00";
+              color = "#fb2e01";
               cursor = "not-allowed";
               isClickable = false;
               tooltipContent = reserved.companyName || `Stall ${stall.id}`;
