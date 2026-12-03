@@ -28,12 +28,13 @@ export default function VideoShowcase2026() {
             </h2>
             <p className="mt-2 text-sm sm:text-base text-gray-600 font-medium leading-relaxed">
               Step into Eastern Nepal&apos;s grandest business, innovation, and
-              industrial convergence. Watch how vision turns into opportunity on the expo ground.
+              industrial convergence. Watch how vision turns into opportunity on
+              the expo ground.
             </p>
           </div>
 
           <a
-            href="https://www.youtube.com/watch?v=SiQJvOayvfs"
+            href="https://youtu.be/aL4GgESKJIs?si=vwO9Kp7l0csM92bX"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 hover:underline shrink-0"
@@ -48,7 +49,7 @@ export default function VideoShowcase2026() {
           <div className="relative aspect-video w-full overflow-hidden">
             {isPlayingOverview ? (
               <iframe
-                src="https://www.youtube-nocookie.com/embed/SiQJvOayvfs?autoplay=1&rel=0&modestbranding=1"
+                src="https://www.youtube.com/embed/aL4GgESKJIs?autoplay=1&rel=0&modestbranding=1"
                 title="Birat Expo Overview Video"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
@@ -61,10 +62,10 @@ export default function VideoShowcase2026() {
               >
                 {/* Poster / Thumbnail image with HQ fallback */}
                 <img
-                  src="https://img.youtube.com/vi/SiQJvOayvfs/maxresdefault.jpg"
+                  src="https://img.youtube.com/vi/aL4GgESKJIs/maxresdefault.jpg"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src =
-                      "https://img.youtube.com/vi/SiQJvOayvfs/hqdefault.jpg";
+                      "https://img.youtube.com/vi/aL4GgESKJIs/hqdefault.jpg";
                   }}
                   alt="Birat Expo Overview Preview"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -98,7 +99,8 @@ export default function VideoShowcase2026() {
                       Birat Expo Experience &amp; Walkthrough
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-300 max-w-xl line-clamp-1 sm:line-clamp-none">
-                      Chamber of Industries Morang (CIM) · Industrial &amp; Innovation Showcase
+                      Chamber of Industries Morang (CIM) · Industrial &amp;
+                      Innovation Showcase
                     </p>
                   </div>
 
@@ -119,8 +121,12 @@ export default function VideoShowcase2026() {
               <Building className="w-5 h-5 text-blue-600" />
             </div>
             <div>
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide">Grand Scale</p>
-              <p className="text-sm font-bold text-gray-900">National &amp; Regional Expo</p>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide">
+                Grand Scale
+              </p>
+              <p className="text-sm font-bold text-gray-900">
+                National &amp; Regional Expo
+              </p>
             </div>
           </div>
 
@@ -129,8 +135,12 @@ export default function VideoShowcase2026() {
               <Users className="w-5 h-5 text-indigo-600" />
             </div>
             <div>
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide">Networking</p>
-              <p className="text-sm font-bold text-gray-900">B2B, Investors &amp; Industry Leaders</p>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide">
+                Networking
+              </p>
+              <p className="text-sm font-bold text-gray-900">
+                B2B, Investors &amp; Industry Leaders
+              </p>
             </div>
           </div>
 
@@ -139,8 +149,12 @@ export default function VideoShowcase2026() {
               <Calendar className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide">Mark the Date</p>
-              <p className="text-sm font-bold text-gray-900">Dec 17–26, 2026 · Biratnagar</p>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wide">
+                Mark the Date
+              </p>
+              <p className="text-sm font-bold text-gray-900">
+                Dec 17–26, 2026 · Biratnagar
+              </p>
             </div>
           </div>
         </div>
@@ -155,11 +169,13 @@ export default function VideoShowcase2026() {
                 🐬 Official Mascot Reveal
               </span>
               <h2 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-950 tracking-tight">
-                Meet <span className="text-blue-600">Asha</span> · Dolphin of Opportunity
+                Meet <span className="text-blue-600">Asha</span> · Dolphin of
+                Opportunity
               </h2>
               <p className="mt-2 text-sm sm:text-base text-gray-600 font-medium leading-relaxed">
-                Meet Asha, the official mascot of Birat Expo 2026. Inspired by the Gangetic River Dolphin of Koshi,
-                she embodies hope, innovation, and unity across Eastern Nepal.
+                Meet Asha, the official mascot of Birat Expo 2026. Inspired by
+                the Gangetic River Dolphin of Koshi, she embodies hope,
+                innovation, and unity across Eastern Nepal.
               </p>
             </div>
 
@@ -229,7 +245,8 @@ export default function VideoShowcase2026() {
                         🐬 MEET AASHA! | Official Mascot Reveal
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-300 max-w-xl line-clamp-1 sm:line-clamp-none">
-                        Birat Expo 2026 · The Dolphin of Opportunity · Chamber of Industries Morang
+                        Birat Expo 2026 · The Dolphin of Opportunity · Chamber
+                        of Industries Morang
                       </p>
                     </div>
 
@@ -247,4 +264,3 @@ export default function VideoShowcase2026() {
     </section>
   );
 }
-

@@ -8,7 +8,7 @@ export default function Hero2026() {
       {/* ── YouTube Background Video ── */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <iframe
-          src="https://www.youtube.com/embed/D9sgHPpGBJc?autoplay=1&mute=1&loop=1&playlist=D9sgHPpGBJc&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0"
+          src="https://www.youtube.com/embed/aL4GgESKJIs?autoplay=1&mute=1&loop=1&playlist=aL4GgESKJIs&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0"
           title="Birat Expo 2026 Background"
           allow="autoplay; fullscreen"
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
