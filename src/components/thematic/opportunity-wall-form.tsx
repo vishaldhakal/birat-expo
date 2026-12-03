@@ -1,6 +1,14 @@
 "use client";
 
 import {
+  checkboxClass,
+  errorClass,
+  gridClass,
+  inputClass,
+  noteClass,
+} from "./registration-styles";
+
+import {
   BAZAARS,
   newEntry,
   visibleFields,
@@ -8,6 +16,36 @@ import {
   type OpportunityWall,
 } from "./bazaar-data";
 import { Field, FileField, SectionCard } from "./registration-fields";
+
+const bazaarColors: Record<
+  string,
+  { selected: string; heading: string; dot: string }
+> = {
+  production: {
+    selected:
+      "aria-checked:border-amber-500 aria-checked:bg-amber-50 aria-checked:ring-2 aria-checked:ring-amber-500 [&[aria-checked=true]_[data-bazaar-title]]:text-amber-700",
+    heading: "bg-amber-50 text-amber-700",
+    dot: "bg-amber-500",
+  },
+  trade: {
+    selected:
+      "aria-checked:border-teal-500 aria-checked:bg-teal-50 aria-checked:ring-2 aria-checked:ring-teal-500 [&[aria-checked=true]_[data-bazaar-title]]:text-teal-700",
+    heading: "bg-teal-50 text-teal-700",
+    dot: "bg-teal-500",
+  },
+  investment: {
+    selected:
+      "aria-checked:border-indigo-500 aria-checked:bg-indigo-50 aria-checked:ring-2 aria-checked:ring-indigo-500 [&[aria-checked=true]_[data-bazaar-title]]:text-indigo-700",
+    heading: "bg-indigo-50 text-indigo-700",
+    dot: "bg-indigo-500",
+  },
+  innovation: {
+    selected:
+      "aria-checked:border-rose-500 aria-checked:bg-rose-50 aria-checked:ring-2 aria-checked:ring-rose-500 [&[aria-checked=true]_[data-bazaar-title]]:text-rose-700",
+    heading: "bg-rose-50 text-rose-700",
+    dot: "bg-rose-500",
+  },
+};
 
 export default function OpportunityWallForm({
   value,
@@ -40,7 +78,7 @@ export default function OpportunityWallForm({
   };
   const error = (id: string) =>
     errors[id] ? (
-      <p className="err" id={`${id}-error`} role="alert">
+      <p className={errorClass} id={`${id}-error`} role="alert">
         {errors[id]}
       </p>
     ) : null;
@@ -50,30 +88,35 @@ export default function OpportunityWallForm({
       optional
       description="Put your opportunity on the Summit’s Opportunity Wall. Choose one or more Bazaars, tell us whether you are offering or looking, and we will help match you with the right people at the Summit."
     >
-      <p className="picker-label">
+      <p className="mb-3 text-sm">
         Which Bazaar(s) do you want to join?{" "}
-        <span className="opt">Select all that apply</span>
+        <span className="text-xs text-gray-500">Select all that apply</span>
       </p>
-      <div className="bzs">
+      <div className="grid grid-cols-1 gap-3 min-[601px]:grid-cols-2">
         {BAZAARS.map((b) => (
           <button
             key={b.key}
             type="button"
-            className={`bz ${b.key}`}
+            className={`group flex cursor-pointer gap-3 rounded-[14px] border border-gray-200 bg-white p-4 text-left transition-colors hover:border-gray-300 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none ${bazaarColors[b.key].selected}`}
             role="checkbox"
             aria-checked={value.selected.includes(b.key)}
             onClick={() => toggle(b.key)}
           >
-            <span className="ic" aria-hidden="true">
+            <span className="text-[26px] leading-none" aria-hidden="true">
               {b.icon}
             </span>
-            <span className="bz-copy">
-              <span className="t">
-                <span>{b.name}</span>
-                <span className="box" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="flex justify-between gap-2 text-[15px] font-semibold">
+                <span data-bazaar-title>{b.name}</span>
+                <span
+                  className="grid h-5 w-5 shrink-0 place-items-center rounded-[5px] border border-gray-300 text-xs text-white group-aria-checked:border-indigo-600 group-aria-checked:bg-indigo-600 group-aria-checked:after:content-['✓']"
+                  aria-hidden="true"
+                />
               </span>
-              <span className="tg">{b.tagline}</span>
-              <span className="wh">{b.who}</span>
+              <span className="mt-0.5 block text-[13px] font-medium text-gray-600">
+                {b.tagline}
+              </span>
+              <span className="mt-1 block text-xs text-gray-500">{b.who}</span>
             </span>
           </button>
         ))}
@@ -82,30 +125,45 @@ export default function OpportunityWallForm({
         const e = value.entries[b.key];
         return (
           <section
-            className={`sub ${b.key}`}
+            className="mt-[18px] overflow-hidden rounded-[14px] border border-gray-200"
             key={b.key}
             aria-labelledby={`${b.key}-title`}
           >
-            <div className="sh">
-              <span className="dot" />
-              <h3 id={`${b.key}-title`}>
+            <div
+              className={`flex items-center gap-2.5 px-[18px] py-3 ${bazaarColors[b.key].heading}`}
+            >
+              <span
+                className={`h-2 w-2 shrink-0 rounded-full ${bazaarColors[b.key].dot}`}
+                aria-hidden="true"
+              />
+              <h3 className="text-[15px]" id={`${b.key}-title`}>
                 {b.icon} {b.name}
               </h3>
-              <button type="button" onClick={() => toggle(b.key)}>
+              <button
+                type="button"
+                className="ml-auto whitespace-nowrap p-1.5 text-[13px] text-gray-500 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+                onClick={() => toggle(b.key)}
+              >
                 Remove
               </button>
             </div>
-            <div className="sb">
+            <div className="flex flex-col gap-[18px] px-3 py-[18px] min-[601px]:px-[18px] min-[601px]:py-5">
               <fieldset id={`${b.key}.role`} tabIndex={-1}>
-                <legend>
-                  I am taking part as <span className="req">*</span>
+                <legend className="mb-2 text-sm font-medium">
+                  I am taking part as <span className="text-red-600">*</span>
                 </legend>
-                <div className={`roles${b.roles.length === 4 ? " r4" : ""}`}>
+                <div
+                  className={`grid grid-cols-1 gap-2 min-[601px]:grid-cols-2 ${b.roles.length === 4 ? "min-[721px]:grid-cols-4" : "min-[721px]:grid-cols-3"}`}
+                >
                   {b.roles.map((role) => (
-                    <label className="role" key={role.value}>
-                      <span>
+                    <label
+                      className="flex cursor-pointer flex-col rounded-[10px] border border-gray-200 px-3 py-[11px] has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 has-[:checked]:ring-1 has-[:checked]:ring-indigo-600"
+                      key={role.value}
+                    >
+                      <span className="flex items-center gap-2 text-sm font-medium">
                         <input
                           type="radio"
+                          className={checkboxClass}
                           name={`role_${b.key}`}
                           value={role.value}
                           checked={e.role === role.value}
@@ -119,7 +177,9 @@ export default function OpportunityWallForm({
                         />
                         {role.label}
                       </span>
-                      <small>{role.hint}</small>
+                      <small className="mt-[3px] pl-[26px] text-xs text-gray-500">
+                        {role.hint}
+                      </small>
                     </label>
                   ))}
                 </div>
@@ -132,7 +192,7 @@ export default function OpportunityWallForm({
                 error={errors[`${b.key}.headline`]}
               >
                 <input
-                  className="inp"
+                  className={inputClass}
                   id={`${b.key}.headline`}
                   maxLength={100}
                   placeholder={b.headlinePlaceholder}
@@ -142,7 +202,7 @@ export default function OpportunityWallForm({
                     update(b.key, { headline: event.target.value })
                   }
                 />
-                <span className="count">
+                <span className="block text-right text-xs text-gray-500">
                   {e.headline.length}/100 · shown in large type on the wall
                 </span>
               </Field>
@@ -153,7 +213,7 @@ export default function OpportunityWallForm({
                 error={errors[`${b.key}.description`]}
               >
                 <textarea
-                  className="inp"
+                  className={`${inputClass} min-h-[88px] resize-y`}
                   id={`${b.key}.description`}
                   maxLength={500}
                   placeholder={b.descriptionPlaceholder}
@@ -163,10 +223,12 @@ export default function OpportunityWallForm({
                     update(b.key, { description: event.target.value })
                   }
                 />
-                <span className="count">{e.description.length}/500</span>
+                <span className="block text-right text-xs text-gray-500">
+                  {e.description.length}/500
+                </span>
               </Field>
               {e.role ? (
-                <div className="grid">
+                <div className={gridClass}>
                   {visibleFields(b, e.role).map((f) => {
                     const id = `${b.key}.${f.name}`;
                     const fieldValue = e.fields[f.name] || "";
@@ -177,24 +239,27 @@ export default function OpportunityWallForm({
                     if (f.type === "multi")
                       return (
                         <fieldset
-                          className="full"
+                          className="col-span-full"
                           key={id}
                           id={id}
                           tabIndex={-1}
                         >
-                          <legend>
+                          <legend className="mb-2 text-sm font-medium">
                             {f.label}
                             {f.required ? (
-                              <span className="req"> *</span>
+                              <span className="text-red-600"> *</span>
                             ) : (
-                              <span className="opt"> Optional</span>
+                              <span className="text-xs text-gray-500">
+                                {" "}
+                                Optional
+                              </span>
                             )}
                           </legend>
-                          <div className="chips">
+                          <div className="flex flex-wrap gap-2">
                             {f.options?.map((option) => (
                               <button
                                 key={option}
-                                className="chip"
+                                className="min-h-9 cursor-pointer rounded-[18px] border border-gray-200 bg-white px-[13px] py-[7px] text-left text-[13px] text-gray-600 hover:border-indigo-300 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-indigo-600 aria-pressed:border-indigo-600 aria-pressed:bg-indigo-600 aria-pressed:text-white disabled:cursor-not-allowed disabled:opacity-60"
                                 type="button"
                                 aria-pressed={
                                   Array.isArray(fieldValue) &&
@@ -229,7 +294,7 @@ export default function OpportunityWallForm({
                         {f.type === "select" ? (
                           <select
                             id={id}
-                            className="inp"
+                            className={inputClass}
                             value={fieldValue as string}
                             aria-invalid={!!errors[id]}
                             onChange={(event) => setField(event.target.value)}
@@ -242,7 +307,7 @@ export default function OpportunityWallForm({
                         ) : (
                           <input
                             id={id}
-                            className="inp"
+                            className={inputClass}
                             value={fieldValue as string}
                             placeholder={f.placeholder}
                             maxLength={500}
@@ -255,7 +320,7 @@ export default function OpportunityWallForm({
                   })}
                 </div>
               ) : (
-                <p className="note">
+                <p className={noteClass}>
                   Choose how you are taking part to see the rest of the
                   questions.
                 </p>
@@ -266,9 +331,10 @@ export default function OpportunityWallForm({
                 onChange={(file) => update(b.key, { file })}
                 onBusyChange={onBusyChange}
               />
-              <label className="chk">
+              <label className="flex cursor-pointer items-start gap-2.5 text-sm text-gray-700">
                 <input
                   type="checkbox"
+                  className={checkboxClass}
                   checked={e.meeting}
                   onChange={(event) =>
                     update(b.key, { meeting: event.target.checked })
@@ -276,22 +342,23 @@ export default function OpportunityWallForm({
                 />
                 <span>
                   Book me a matchmaking meeting in the {b.name}
-                  <small>
+                  <small className="block text-[13px] text-gray-500">
                     We will suggest matches and a time slot during the Summit.
                   </small>
                 </span>
               </label>
-              {b.note && <p className="note">{b.note}</p>}
+              {b.note && <p className={noteClass}>{b.note}</p>}
             </div>
           </section>
         );
       })}
       {!!value.selected.length && (
-        <div className="consent">
-          <label className="chk">
+        <div className="mt-5">
+          <label className="flex cursor-pointer items-start gap-2.5 text-sm text-gray-700">
             <input
               id="consent"
               type="checkbox"
+              className={checkboxClass}
               checked={value.consent}
               aria-invalid={!!errors.consent}
               onChange={(event) =>

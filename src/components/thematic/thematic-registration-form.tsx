@@ -1,5 +1,16 @@
 "use client";
 
+import {
+  bannerClass,
+  buttonClass,
+  checkboxClass,
+  errorClass,
+  gridClass,
+  inputClass,
+  mainClass,
+  noteClass,
+} from "./registration-styles";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -217,7 +228,7 @@ export default function ThematicRegistrationForm() {
   };
 
   return (
-    <main className="registration-main">
+    <main className={mainClass}>
       <form
         noValidate
         onSubmit={handleSubmit(submit, () => {
@@ -225,9 +236,12 @@ export default function ThematicRegistrationForm() {
         })}
         aria-busy={loading}
       >
-        <fieldset className="form-fields" disabled={loading || fileChecks > 0}>
+        <fieldset
+          className="m-0 min-w-0 border-0 p-0"
+          disabled={loading || fileChecks > 0}
+        >
           <SectionCard title="Personal Information">
-            <div className="grid">
+            <div className={gridClass}>
               {personalFields.map((field) => (
                 <Field
                   key={field.name}
@@ -248,7 +262,7 @@ export default function ThematicRegistrationForm() {
                     {...register(field.name)}
                     placeholder={field.placeholder}
                     autoComplete={field.autoComplete}
-                    className="inp"
+                    className={inputClass}
                     aria-invalid={!!errors[field.name]}
                     aria-describedby={
                       errors[field.name] ? `${field.name}-error` : undefined
@@ -259,7 +273,7 @@ export default function ThematicRegistrationForm() {
             </div>
           </SectionCard>
           <SectionCard title="Opportunity & Networking Interests">
-            <div className="grid">
+            <div className={gridClass}>
               {(
                 [
                   "opportunity_theme1",
@@ -282,7 +296,7 @@ export default function ThematicRegistrationForm() {
                   <input
                     id={name}
                     {...register(name)}
-                    className="inp"
+                    className={inputClass}
                     placeholder={
                       [
                         "e.g. Agricultural export",
@@ -303,7 +317,7 @@ export default function ThematicRegistrationForm() {
                 <select
                   id="business_connections"
                   {...register("business_connections")}
-                  className="inp"
+                  className={inputClass}
                 >
                   <option value="">Select connection type…</option>
                   {connections.map((option) => (
@@ -318,31 +332,35 @@ export default function ThematicRegistrationForm() {
             description="Choose every day you plan to attend."
           >
             {sessionsLoading ? (
-              <p role="status" className="note">
+              <p role="status" className={noteClass}>
                 Loading sessions…
               </p>
             ) : sessionsError ? (
               <div role="alert">
-                <p className="err">{sessionsError}</p>
+                <p className={errorClass}>{sessionsError}</p>
                 <button
                   type="button"
-                  className="btn"
+                  className={buttonClass}
                   onClick={() => setReload((value) => value + 1)}
                 >
                   Retry
                 </button>
               </div>
             ) : !sessions.length ? (
-              <p className="note">
+              <p className={noteClass}>
                 No sessions are available for registration yet. Please check
                 back soon.
               </p>
             ) : (
-              <div className="sess">
+              <div className="flex flex-col gap-3">
                 {sessions.map((session) => (
-                  <label key={session.id}>
+                  <label
+                    key={session.id}
+                    className="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 px-4 py-3.5 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50"
+                  >
                     <input
                       type="checkbox"
+                      className={checkboxClass}
                       checked={selectedSessions.includes(session.id)}
                       aria-invalid={!!errors.sessions}
                       aria-describedby={
@@ -361,10 +379,12 @@ export default function ThematicRegistrationForm() {
                       }
                     />
                     <span>
-                      <b>{session.title}</b>
-                      <small>
+                      <b className="block text-sm font-semibold">
+                        {session.title}
+                      </b>
+                      <small className="font-medium text-indigo-600">
                         {session.date}{" "}
-                        <span>
+                        <span className="font-normal text-gray-500">
                           · {session.start_time?.slice(0, 5)}
                           {session.end_time
                             ? ` – ${session.end_time.slice(0, 5)}`
@@ -377,7 +397,7 @@ export default function ThematicRegistrationForm() {
               </div>
             )}
             {errors.sessions && (
-              <p className="err" id="sessions-error" role="alert">
+              <p className={errorClass} id="sessions-error" role="alert">
                 {errors.sessions.message}
               </p>
             )}
@@ -402,7 +422,7 @@ export default function ThematicRegistrationForm() {
             onBusyChange={onBusyChange}
           />
           <SectionCard title="Additional Information">
-            <div className="additional-fields">
+            <div className="grid gap-5">
               <Field
                 id="additional_info"
                 label="Any other notes or special requirements"
@@ -410,7 +430,7 @@ export default function ThematicRegistrationForm() {
                 <textarea
                   id="additional_info"
                   {...register("additional_info")}
-                  className="inp"
+                  className={`${inputClass} min-h-[88px] resize-y`}
                   placeholder="Write here…"
                   rows={3}
                 />
@@ -426,19 +446,19 @@ export default function ThematicRegistrationForm() {
           </SectionCard>
         </fieldset>
         {!!Object.keys(wallErrors).length && (
-          <p className="banner bad" role="alert">
+          <p className={bannerClass} role="alert">
             Please complete the highlighted Bazaar fields and publication
             consent.
           </p>
         )}
         {submitError && (
-          <p className="banner bad" role="alert">
+          <p className={bannerClass} role="alert">
             {submitError}
           </p>
         )}
         <button
           type="submit"
-          className="btn submit"
+          className={`${buttonClass} min-h-[50px] w-full !rounded-[10px] !p-3.5 !text-[15px]`}
           disabled={
             loading ||
             fileChecks > 0 ||
