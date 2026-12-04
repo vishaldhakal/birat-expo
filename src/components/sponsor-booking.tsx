@@ -280,8 +280,8 @@ const SponsorBookingForm: React.FC<SponsorBookingFormProps> = ({
       console.error("Booking error:", err);
       setError(
         err?.response?.data?.message ||
-          err?.message ||
-          "An error occurred while submitting. Please try again.",
+        err?.message ||
+        "An error occurred while submitting. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
@@ -679,11 +679,10 @@ const SponsorBookingForm: React.FC<SponsorBookingFormProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full py-3.5 rounded-lg text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm ${
-                  isSubmitting
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-blue-600 hover:bg-blue-700 cursor-pointer"
-                }`}
+                className={`w-full py-3.5 rounded-lg text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm ${isSubmitting
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-blue-600 hover:bg-blue-700 cursor-pointer"
+                  }`}
               >
                 {isSubmitting ? "Submitting..." : "Confirm Booking ✓"}
               </button>

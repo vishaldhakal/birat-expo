@@ -103,53 +103,86 @@ test("hidden role fields and removed bazaars are excluded from saved notes", () 
 test("existing submission fields, sessions and presentation remain intact", async () => {
   const file = new File(["presentation"], "slides.pptx");
   const form = await buildRegistrationPayload(values, emptyWall(), file, null);
-  assert.deepEqual(form.getAll("sessions"), ["5", "7"]);
+  assert.deepEqual(form.getAll("session_ids"), ["5", "7"]);
   assert.equal(form.get("additional_info"), values.additional_info);
   assert.equal(form.get("presentation_slide").name, file.name);
   assert.equal(form.has("opportunity_wall"), false);
   assert.equal(form.get("designation"), "");
 });
-test("all bazaar answers are persisted, with Unicode preserved", async () => {
-  const wall = completedWall(BAZAARS[0], "producer");
-  wall.entries.production.headline = "नेपाली उत्पादन";
-  const form = await buildRegistrationPayload(values, wall, null, null);
-  assert.ok(form.get("additional_info").includes("नेपाली उत्पादन"));
-  assert.ok(form.get("additional_info").startsWith(values.additional_info));
-  assert.ok(
-    form.get("additional_info").includes("Sector: Agro & food processing"),
-  );
+test("every Bazaar role uses flat API fields and excludes hidden answers", async () => {
+  for (const bazaar of BAZAARS) {
+    for (const role of bazaar.roles) {
+      const wall = completedWall(bazaar, role.value);
+      const entry = wall.entries[bazaar.key];
+      entry.headline = "नेपाली उत्पादन";
+      entry.meeting = false;
+      for (const field of bazaar.fields) {
+        entry.fields[field.name] = field.type === "multi" ? ["First", "Second"] : "Answer";
+      }
+      const form = await buildRegistrationPayload(values, wall, null, null);
+      assert.equal(form.get("additional_info"), values.additional_info);
+      assert.equal(form.get("bazaar"), bazaar.key);
+      assert.equal(form.get("bazaar_name"), bazaar.name);
+      assert.equal(form.get("role"), role.value);
+      assert.equal(form.get("role_label"), role.label);
+      assert.equal(form.get("headline"), "नेपाली उत्पादन");
+      assert.equal(form.get("wants_meeting"), "false");
+      assert.equal(form.get("consent_publish"), "true");
+      assert.equal(form.has("status"), false);
+      for (const field of bazaar.fields) {
+        const visible = visibleFields(bazaar, role.value).includes(field);
+        assert.equal(form.get(field.name), visible ? (field.type === "multi" ? "First, Second" : "Answer") : null);
+      }
+    }
+  }
 });
-test("multiple PDF attachments are combined without losing pages", async () => {
+test("optional wall omits Bazaar answers and sheets from removed selections", async () => {
+  const wall = completedWall(BAZAARS[0], "producer");
+  wall.selected = [];
+  wall.entries.production.file = new File(["old"], "old.pdf");
+  const form = await buildRegistrationPayload(values, wall, null, null);
+  for (const field of ["bazaar", "headline", "consent_publish", "opportunity_sheet"])
+    assert.equal(form.has(field), false);
+});
+test("Bazaar and legacy PDF attachments are sent separately without modification", async () => {
   const source = await PDFDocument.create();
   source.addPage().drawText("Original opportunity sheet");
-  const file = new File([await source.save()], "sheet.pdf", {
-    type: "application/pdf",
-  });
+  const file = new File([await source.save()], "sheet.pdf", { type: "application/pdf" });
   const wall = completedWall(BAZAARS[0], "producer");
   wall.entries.production.file = file;
-  wall.entries.trade = {
-    ...newEntry(),
-    file: new File(["not a PDF"], "removed.pdf"),
-  };
   const form = await buildRegistrationPayload(values, wall, null, file);
-  const output = form.get("opportunity_wall");
-  assert.equal(output.type, "application/pdf");
-  assert.equal(
-    (await PDFDocument.load(await output.arrayBuffer())).getPageCount(),
-    4,
-  );
-  fs.writeFileSync(
-    "/tmp/birat-registration-merged.pdf",
-    Buffer.from(await output.arrayBuffer()),
-  );
+  for (const key of ["opportunity_sheet", "opportunity_wall"]) {
+    assert.equal(form.get(key).name, file.name);
+    assert.deepEqual(await form.get(key).arrayBuffer(), await file.arrayBuffer());
+  }
 });
-test("corrupt PDF aborts payload creation rather than silently discarding it", async () => {
-  await assert.rejects(
-    buildRegistrationPayload(
-      values,
-      emptyWall(),
-      null,
-      new File(["broken"], "bad.pdf"),
-    ),
-  );
+
+test("multiple Bazaars retain all answers and uploaded PDF pages", async () => {
+  const production = completedWall(BAZAARS[0], "producer");
+  const trade = completedWall(BAZAARS[1], "buyer");
+  const source = await PDFDocument.create();
+  source.addPage();
+  const file = new File([await source.save()], "sheet.pdf", { type: "application/pdf" });
+  production.entries.production.file = file;
+  production.entries.production.meeting = false;
+  trade.entries.trade.file = file;
+  trade.entries.trade.fields.hs_code = "HIDDEN";
+  const wall = {
+    selected: ["production", "trade"],
+    entries: { ...production.entries, ...trade.entries },
+    consent: true,
+  };
+  const form = await buildRegistrationPayload(values, wall, null, null);
+  assert.equal(form.get("bazaar"), "production, trade");
+  assert.equal(form.get("bazaar_name"), "Production Bazaar, Trade Bazaar");
+  assert.equal(form.get("role"), "producer, buyer");
+  assert.equal(form.get("role_label"), "I produce, Buyer");
+  assert.equal(form.get("wants_meeting"), "true");
+  assert.equal(form.get("hs_code"), null);
+  const pdf = await PDFDocument.load(await form.get("opportunity_sheet").arrayBuffer());
+  assert.equal(pdf.getPageCount(), 2);
+  wall.selected = ["trade"];
+  const remaining = await buildRegistrationPayload(values, wall, null, null);
+  assert.equal(remaining.get("bazaar"), "trade");
+  assert.equal(remaining.get("role"), "buyer");
 });

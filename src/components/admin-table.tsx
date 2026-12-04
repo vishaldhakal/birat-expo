@@ -268,9 +268,8 @@ const AdminTable: React.FC = () => {
             endDate.setDate(endDate.getDate() + 1);
             setFilters({
               ...filters,
-              dateRange: `${e.target.value},${
-                endDate.toISOString().split("T")[0]
-              }`,
+              dateRange: `${e.target.value},${endDate.toISOString().split("T")[0]
+                }`,
             });
           }}
         />
@@ -316,100 +315,98 @@ const AdminTable: React.FC = () => {
               </tr>
             ) : (
               filteredAndSortedData.map((item) => (
-              <tr
-                key={item.id}
-                className="border-b border-gray-200 hover:bg-gray-100"
-              >
-                <td className="py-4 px-6 text-xs whitespace-nowrap">
-                  {item.created_at
-                    ? new Date(item.created_at).toLocaleDateString("en-US", {
+                <tr
+                  key={item.id}
+                  className="border-b border-gray-200 hover:bg-gray-100"
+                >
+                  <td className="py-4 px-6 text-xs whitespace-nowrap">
+                    {item.created_at
+                      ? new Date(item.created_at).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "short",
                         day: "numeric",
                       })
-                    : "-"}
-                </td>
-                <td className="py-4 px-6">{item.company}</td>
-                <td className="py-4 px-6">{item.chief_executive}</td>
-                <td className="py-4 px-6">{item.stall_type}</td>
-                <td className="py-4 px-6">{item.stall_no}</td>
-                <td className="py-4 px-6">
-                  {parseFloat(item.total_amount).toFixed(2)}
-                </td>
-                <td
-                  className={`py-4 px-6 font-semibold ${getStatusColor(
-                    item.status,
-                  )}`}
-                >
-                  {item.status}
-                </td>
-                <td className="py-4 px-6">
-                  {loadingStallId === item.id ? (
-                    <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-blue-500"></div>
-                  ) : (
-                    <div className="flex space-x-2">
-                      <button
-                        onClick={() => handleStatusChange(item.id, "Approved")}
-                        className={`${
-                          item.status === "Approved"
+                      : "-"}
+                  </td>
+                  <td className="py-4 px-6">{item.company}</td>
+                  <td className="py-4 px-6">{item.chief_executive}</td>
+                  <td className="py-4 px-6">{item.stall_type}</td>
+                  <td className="py-4 px-6">{item.stall_no}</td>
+                  <td className="py-4 px-6">
+                    {parseFloat(item.total_amount).toFixed(2)}
+                  </td>
+                  <td
+                    className={`py-4 px-6 font-semibold ${getStatusColor(
+                      item.status,
+                    )}`}
+                  >
+                    {item.status}
+                  </td>
+                  <td className="py-4 px-6">
+                    {loadingStallId === item.id ? (
+                      <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-blue-500"></div>
+                    ) : (
+                      <div className="flex space-x-2">
+                        <button
+                          onClick={() => handleStatusChange(item.id, "Approved")}
+                          className={`${item.status === "Approved"
                             ? "bg-gray-300 cursor-not-allowed"
                             : "bg-green-500 hover:bg-green-700"
-                        }  text-white font-bold py-1 px-2 rounded text-xs`}
-                        disabled={item.status === "Approved"}
-                      >
-                        Approve
-                      </button>
-                      <button
-                        onClick={() => handleStatusChange(item.id, "Rejected")}
-                        className={`${
-                          item.status === "Rejected"
+                            }  text-white font-bold py-1 px-2 rounded text-xs`}
+                          disabled={item.status === "Approved"}
+                        >
+                          Approve
+                        </button>
+                        <button
+                          onClick={() => handleStatusChange(item.id, "Rejected")}
+                          className={`${item.status === "Rejected"
                             ? "bg-gray-300 cursor-not-allowed"
                             : "bg-red-500 hover:bg-red-700"
-                        }  text-white font-bold py-1 px-2 rounded text-xs`}
-                        disabled={item.status === "Rejected"}
-                      >
-                        Reject
-                      </button>
-                    </div>
-                  )}
-                </td>
-                <td className="py-4 px-6">
-                  <div className="flex space-x-2">
-                    <button
-                      onClick={() => handleViewDetails(item.id)}
-                      className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded text-xs"
-                    >
-                      View Details
-                    </button>
-                    {pdfData && pdfData.id === item.id ? (
-                      <PDFDownloadLink
-                        document={<MyDocument data={pdfData} />}
-                        fileName={`${pdfData.company} Application.pdf`}
-                        className="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition duration-300"
-                      >
-                        {/* @ts-ignore - Known issue with PDFDownloadLink types */}
-                        {({ loading }) => (
-                          <span>
-                            {loading ? (
-                              <Loader className="animate-spin" />
-                            ) : (
-                              <ArrowDownFromLine />
-                            )}
-                          </span>
-                        )}
-                      </PDFDownloadLink>
-                    ) : (
-                      <button
-                        onClick={() => handlePdfGeneration(item)}
-                        className="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition duration-300"
-                      >
-                        <DownloadCloud />
-                      </button>
+                            }  text-white font-bold py-1 px-2 rounded text-xs`}
+                          disabled={item.status === "Rejected"}
+                        >
+                          Reject
+                        </button>
+                      </div>
                     )}
-                  </div>
-                </td>
-              </tr>
-            ))
+                  </td>
+                  <td className="py-4 px-6">
+                    <div className="flex space-x-2">
+                      <button
+                        onClick={() => handleViewDetails(item.id)}
+                        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded text-xs"
+                      >
+                        View Details
+                      </button>
+                      {pdfData && pdfData.id === item.id ? (
+                        <PDFDownloadLink
+                          document={<MyDocument data={pdfData} />}
+                          fileName={`${pdfData.company} Application.pdf`}
+                          className="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition duration-300"
+                        >
+                          {/* @ts-ignore - Known issue with PDFDownloadLink types */}
+                          {({ loading }) => (
+                            <span>
+                              {loading ? (
+                                <Loader className="animate-spin" />
+                              ) : (
+                                <ArrowDownFromLine />
+                              )}
+                            </span>
+                          )}
+                        </PDFDownloadLink>
+                      ) : (
+                        <button
+                          onClick={() => handlePdfGeneration(item)}
+                          className="bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition duration-300"
+                        >
+                          <DownloadCloud />
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))
             )}
           </tbody>
         </table>
@@ -490,15 +487,13 @@ const AdminTable: React.FC = () => {
                           : "Approved",
                       ).then(() => setIsModalOpen(false))
                     }
-                    className={`${
-                      selectedStall.status === "Approved"
-                        ? "bg-red-500"
-                        : "bg-green-500"
-                    } hover:${
-                      selectedStall.status === "Approved"
+                    className={`${selectedStall.status === "Approved"
+                      ? "bg-red-500"
+                      : "bg-green-500"
+                      } hover:${selectedStall.status === "Approved"
                         ? "bg-red-700"
                         : "bg-green-700"
-                    } px-4 py-2 text-white rounded transition duration-300`}
+                      } px-4 py-2 text-white rounded transition duration-300`}
                   >
                     {selectedStall.status === "Approved"
                       ? "Reject Stall"

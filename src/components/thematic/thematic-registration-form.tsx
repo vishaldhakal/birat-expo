@@ -16,7 +16,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { fetchThematicSessions, type ThematicSession } from "@/types/thematic";
-import { registerForThematic } from "@/api/thematic";
+import { registerForThematic, ThematicRegistrationError } from "@/api/thematic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { emptyWall, validateWall, type OpportunityWall } from "./bazaar-data";
 import OpportunityWallForm from "./opportunity-wall-form";
@@ -129,6 +129,7 @@ export default function ThematicRegistrationForm() {
     handleSubmit,
     formState: { errors },
     setValue,
+    setError,
     watch,
     getValues,
   } = useForm<RegistrationValues>({
@@ -214,9 +215,31 @@ export default function ThematicRegistrationForm() {
         presentation,
         generalSheet,
       );
-      await registerForThematic(form);
-      router.push("/thematic/thank-you");
+      const result = await registerForThematic(form);
+      const summary = new URLSearchParams();
+      if (result.id != null) summary.set("id", String(result.id));
+      if (result.bazaar_name) summary.set("bazaar", result.bazaar_name);
+      if (Array.isArray(result.sessions)) {
+        summary.set("sessions", result.sessions.map((session: ThematicSession) => session.title).join(", "));
+      }
+      router.push(`/thematic/thank-you?${summary}`);
     } catch (error) {
+      if (error instanceof ThematicRegistrationError) {
+        const bazaarErrors: Record<string, string> = {};
+        for (const [field, message] of Object.entries(error.fields)) {
+          const name = field === "session_ids" ? "sessions" : field;
+          if (Object.prototype.hasOwnProperty.call(getValues(), name)) {
+            setError(name as keyof RegistrationValues, { type: "server", message });
+          } else if (field === "consent_publish") {
+            bazaarErrors.consent = message;
+          } else if (wall.selected[0]) {
+            for (const key of wall.selected) {
+              bazaarErrors[`${key}.${field}`] = message;
+            }
+          }
+        }
+        setWallErrors(bazaarErrors);
+      }
       setSubmitError(
         error instanceof Error
           ? error.message

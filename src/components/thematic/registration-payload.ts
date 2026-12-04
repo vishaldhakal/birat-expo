@@ -1,6 +1,6 @@
 import {
   BAZAARS,
-  wallRegistrationNotes,
+  visibleFields,
   type OpportunityWall,
 } from "./bazaar-data";
 
@@ -40,52 +40,57 @@ export async function buildRegistrationPayload(
   ] as const) {
     form.append(key, (data[key] || "").trim());
   }
-  form.append(
-    "additional_info",
-    [data.additional_info?.trim(), wallRegistrationNotes(wall)]
-      .filter(Boolean)
-      .join("\n\n"),
-  );
-  data.sessions.forEach((id) => form.append("sessions", String(id)));
+  form.append("additional_info", data.additional_info?.trim() || "");
+  data.sessions.forEach((id) => form.append("session_ids", String(id)));
   if (presentation) form.append("presentation_slide", presentation);
+  if (generalSheet) form.append("opportunity_wall", generalSheet);
 
-  const sheets = BAZAARS.filter(
-    (b) => wall.selected.includes(b.key) && wall.entries[b.key].file,
-  ).map((b) => ({ title: b.name, file: wall.entries[b.key].file! }));
-  if (generalSheet)
-    sheets.unshift({ title: "General opportunity sheet", file: generalSheet });
-  if (sheets.length) {
-    // The existing API accepts one PDF. Preserve every uploaded sheet in that file.
-    const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
+  const bazaars = wall.selected.flatMap((key) => {
+    const bazaar = BAZAARS.find((item) => item.key === key);
+    return bazaar ? [bazaar] : [];
+  });
+  const answers = new Map<string, string[]>();
+  const appendAnswer = (key: string, value: string) => {
+    answers.set(key, [...(answers.get(key) || []), value]);
+  };
+  const sheets: File[] = [];
+  for (const bazaar of bazaars) {
+    const entry = wall.entries[bazaar.key];
+    appendAnswer("bazaar", bazaar.key);
+    appendAnswer("bazaar_name", bazaar.name);
+    appendAnswer("role", entry.role);
+    appendAnswer("role_label", bazaar.roles.find((role) => role.value === entry.role)?.label || "");
+    appendAnswer("headline", entry.headline.trim());
+    appendAnswer("description", entry.description.trim());
+    for (const field of visibleFields(bazaar, entry.role)) {
+      const value = entry.fields[field.name];
+      if (value !== undefined) {
+        appendAnswer(field.name, Array.isArray(value) ? value.join(", ") : value.trim());
+      }
+    }
+    if (entry.file) sheets.push(entry.file);
+  }
+  for (const [key, values] of answers) form.append(key, values.join(", "));
+  if (bazaars.length) {
+    form.append("wants_meeting", String(bazaars.some((bazaar) => wall.entries[bazaar.key].meeting)));
+    form.append("consent_publish", String(wall.consent));
+  }
+  if (sheets.length === 1) {
+    form.append("opportunity_sheet", sheets[0]);
+  } else if (sheets.length > 1) {
+    // The API has one sheet field; preserve every selected Bazaar's PDF pages.
+    const { PDFDocument } = await import("pdf-lib");
     const combined = await PDFDocument.create();
-    const font = await combined.embedFont(StandardFonts.HelveticaBold);
     for (const sheet of sheets) {
-      const document = await PDFDocument.load(await sheet.file.arrayBuffer());
-      const cover = combined.addPage();
-      cover.drawText("Birat Business Summit 2026", {
-        x: 48,
-        y: 760,
-        size: 20,
-        font,
-        color: rgb(0.19, 0.18, 0.51),
-      });
-      cover.drawText(sheet.title, { x: 48, y: 720, size: 16, font });
-      const pages = await combined.copyPages(
-        document,
-        document.getPageIndices(),
-      );
+      const document = await PDFDocument.load(await sheet.arrayBuffer());
+      const pages = await combined.copyPages(document, document.getPageIndices());
       pages.forEach((page) => combined.addPage(page));
     }
     const bytes = await combined.save();
-    if (bytes.length > 30 * 1024 * 1024)
-      throw new Error(
-        "The combined Opportunity Wall PDF exceeds 30 MB. Please use smaller opportunity sheets.",
-      );
-    form.append(
-      "opportunity_wall",
-      new Blob([new Uint8Array(bytes)], { type: "application/pdf" }),
-      "opportunity-wall.pdf",
-    );
+    if (bytes.length > 5 * 1024 * 1024) {
+      throw new Error("The combined Bazaar opportunity sheets exceed 5 MB. Please upload smaller PDFs.");
+    }
+    form.append("opportunity_sheet", new Blob([new Uint8Array(bytes)], { type: "application/pdf" }), "opportunity-sheets.pdf");
   }
   return form;
 }

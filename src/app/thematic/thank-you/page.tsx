@@ -1,7 +1,10 @@
 // pages/thank-you.tsx
 import Link from "next/link";
 
-const ThankYouPage = () => {
+const ThankYouPage = async ({ searchParams }: {
+  searchParams: Promise<{ id?: string; bazaar?: string; sessions?: string }>;
+}) => {
+  const summary = await searchParams;
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center">
       <div className="bg-white p-8 rounded-lg shadow-xl text-center">
@@ -12,7 +15,9 @@ const ThankYouPage = () => {
           We have successfully received your request. Our team will review it,
           and you will be informed of the next steps via email shortly.
         </p>
-        <p className="text-xl mb-6">Thank you for your patience.</p>
+        {summary.id && <p className="mb-3">Registration ID: {summary.id}</p>}
+        {summary.sessions && <p className="mb-3">Sessions: {summary.sessions}</p>}
+        {summary.bazaar && <p className="mb-6">Bazaar: {summary.bazaar}</p>}
         <Link
           href="/"
           className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"

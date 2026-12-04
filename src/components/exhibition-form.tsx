@@ -575,11 +575,10 @@ const ExhibitionForm = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`rounded px-6 py-2 text-white ${
-                isSubmitting
-                  ? "bg-blue-400 cursor-not-allowed"
-                  : "bg-blue-600 hover:bg-blue-700"
-              }`}
+              className={`rounded px-6 py-2 text-white ${isSubmitting
+                ? "bg-blue-400 cursor-not-allowed"
+                : "bg-blue-600 hover:bg-blue-700"
+                }`}
             >
               {isSubmitting ? (
                 <>

@@ -65,10 +65,8 @@ export default function OpportunityWallForm({
     });
   const toggle = (key: string) => {
     const selected = value.selected.includes(key)
-      ? value.selected.filter((k) => k !== key)
-      : BAZAARS.map((b) => b.key).filter(
-          (k) => k === key || value.selected.includes(k),
-        );
+      ? value.selected.filter((selectedKey) => selectedKey !== key)
+      : [...value.selected, key];
     onChange({
       ...value,
       selected,

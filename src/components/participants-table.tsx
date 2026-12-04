@@ -459,13 +459,12 @@ const ParticipantsTable: React.FC = () => {
                           e.target.value as RegistrationStatus
                         )
                       }
-                      className={`px-2 py-1 rounded text-xs font-semibold ${
-                        item.status === "Confirmed"
-                          ? "bg-green-100 text-green-800"
-                          : item.status === "Cancelled"
+                      className={`px-2 py-1 rounded text-xs font-semibold ${item.status === "Confirmed"
+                        ? "bg-green-100 text-green-800"
+                        : item.status === "Cancelled"
                           ? "bg-red-100 text-red-800"
                           : "bg-yellow-100 text-yellow-800"
-                      }`}
+                        }`}
                       disabled={
                         loadingStallId === item.id ||
                         item.status === "Confirmed"
@@ -595,13 +594,12 @@ const ParticipantsTable: React.FC = () => {
                       Status
                     </span>
                     <span
-                      className={`mt-1 font-semibold ${
-                        selectedParticipant.status === "Confirmed"
-                          ? "text-green-600"
-                          : selectedParticipant.status === "Cancelled"
+                      className={`mt-1 font-semibold ${selectedParticipant.status === "Confirmed"
+                        ? "text-green-600"
+                        : selectedParticipant.status === "Cancelled"
                           ? "text-red-600"
                           : "text-yellow-600"
-                      }`}
+                        }`}
                     >
                       {selectedParticipant.status}
                     </span>
@@ -709,11 +707,10 @@ const ParticipantsTable: React.FC = () => {
                           : "Confirmed"
                       ).then(() => setIsModalOpen(false))
                     }
-                    className={`px-4 py-2 text-white rounded transition duration-300 ${
-                      selectedParticipant.status === "Confirmed"
-                        ? "bg-red-500 hover:bg-red-700"
-                        : "bg-green-500 hover:bg-green-700"
-                    }`}
+                    className={`px-4 py-2 text-white rounded transition duration-300 ${selectedParticipant.status === "Confirmed"
+                      ? "bg-red-500 hover:bg-red-700"
+                      : "bg-green-500 hover:bg-green-700"
+                      }`}
                   >
                     {selectedParticipant.status === "Confirmed"
                       ? "Cancel Registration"

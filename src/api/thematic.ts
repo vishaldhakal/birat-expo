@@ -7,9 +7,11 @@ import {
 import { useMemo } from "react";
 import useSWR from "swr";
 
-interface RegistrationError {
-  error?: string;
-  message?: string;
+export class ThematicRegistrationError extends Error {
+  constructor(public readonly fields: Record<string, string>) {
+    super(Object.entries(fields).map(([field, message]) => `${field}: ${message}`).join("\n") || "Registration failed. Please try again.");
+    this.name = "ThematicRegistrationError";
+  }
 }
 
 export async function registerForThematic(
@@ -59,20 +61,13 @@ export async function registerForThematic(
     }
 
     if (!response.ok) {
-      let errorMessage =
-        (data as RegistrationError).error ||
-        (data as RegistrationError).message;
-
-      if (!errorMessage && data && typeof data === "object") {
-        const errorEntries = Object.entries(data);
-        if (errorEntries.length > 0) {
-          const [field, errVal] = errorEntries[0];
-          const text = Array.isArray(errVal) ? errVal.join(", ") : String(errVal);
-          errorMessage = `${field}: ${text}`;
+      const fields: Record<string, string> = {};
+      if (data && typeof data === "object") {
+        for (const [field, value] of Object.entries(data)) {
+          fields[field] = Array.isArray(value) ? value.join(", ") : String(value);
         }
       }
-
-      throw new Error(errorMessage || "Registration failed. Please try again.");
+      throw new ThematicRegistrationError(fields);
     }
 
     // Send confirmation email in the background

@@ -84,19 +84,18 @@ export default function ParticipantPage({
             <button
               onClick={handleAttendance}
               disabled={participant.is_attended || isAttending}
-              className={`px-6 py-3 rounded-lg text-white font-medium ${
-                participant.is_attended
-                  ? "bg-green-500 cursor-not-allowed"
-                  : isAttending
+              className={`px-6 py-3 rounded-lg text-white font-medium ${participant.is_attended
+                ? "bg-green-500 cursor-not-allowed"
+                : isAttending
                   ? "bg-blue-400 cursor-not-allowed"
                   : "bg-blue-600 hover:bg-blue-700"
-              }`}
+                }`}
             >
               {participant.is_attended
                 ? "Already Attended"
                 : isAttending
-                ? "Processing..."
-                : "Mark Attendance"}
+                  ? "Processing..."
+                  : "Mark Attendance"}
             </button>
           </div>
         </div>
@@ -162,22 +161,20 @@ export default function ParticipantPage({
                 <label className="text-sm text-gray-500">Status</label>
                 <div className="flex flex-wrap gap-2">
                   <span
-                    className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
-                      participant.is_attended
-                        ? "bg-green-100 text-green-800"
-                        : "bg-yellow-100 text-yellow-800"
-                    }`}
+                    className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${participant.is_attended
+                      ? "bg-green-100 text-green-800"
+                      : "bg-yellow-100 text-yellow-800"
+                      }`}
                   >
                     {participant.is_attended ? "Attended" : "Not Attended"}
                   </span>
                   <span
-                    className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
-                      participant.status === "Confirmed"
-                        ? "bg-green-100 text-green-800"
-                        : participant.status === "Pending"
+                    className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${participant.status === "Confirmed"
+                      ? "bg-green-100 text-green-800"
+                      : participant.status === "Pending"
                         ? "bg-yellow-100 text-yellow-800"
                         : "bg-red-100 text-red-800"
-                    }`}
+                      }`}
                   >
                     {participant.status}
                   </span>

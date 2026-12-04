@@ -1,3 +1,38 @@
+export interface OpportunityWallFields {
+  bazaar?: string | null;
+  bazaar_name?: string | null;
+  role?: string | null;
+  role_label?: string | null;
+  headline?: string | null;
+  description?: string | null;
+  sector?: string | null;
+  products?: string | null;
+  capacity?: string | null;
+  required_volume?: string | null;
+  moq?: string | null;
+  certifications?: string | null;
+  seeking?: string | null;
+  volume?: string | null;
+  frequency?: string | null;
+  markets?: string | null;
+  hs_code?: string | null;
+  business_stage?: string | null;
+  amount?: string | null;
+  annual_revenue?: string | null;
+  use_of_funds?: string | null;
+  investor_type?: string | null;
+  ticket_size?: string | null;
+  instrument?: string | null;
+  stage_preference?: string | null;
+  innovation_area?: string | null;
+  stage?: string | null;
+  ip_status?: string | null;
+  institution?: string | null;
+  demo?: string | null;
+  wants_meeting?: string | null;
+  consent_publish?: string | null;
+}
+
 export interface Panelist {
   role: string;
   name: string;
@@ -35,7 +70,7 @@ export interface ThematicSession {
   sub_sessions: SubSession[];
 }
 
-export interface ThematicRegistration {
+export interface ThematicRegistration extends OpportunityWallFields {
   id?: number;
   name: string;
   organization: string;
@@ -44,7 +79,8 @@ export interface ThematicRegistration {
   email: string;
   contact: string;
   participant: string | null;
-  sessions: number[];
+  sessions?: number[];
+  session_ids?: number[];
 
   opportunity_theme1?: string | null;
   opportunity_theme2?: string | null;
@@ -69,9 +105,10 @@ export interface ThematicRegistration {
   checked_in?: boolean;
   presentation_slide?: File | string | null;
   opportunity_wall?: File | string | null;
+  opportunity_sheet?: File | string | null;
 }
 
-export interface ThematicRegistrationResponse {
+export interface ThematicRegistrationResponse extends OpportunityWallFields {
   id?: number;
   name: string;
   status: "Approved" | "Rejected" | "Pending";
@@ -102,6 +139,7 @@ export interface ThematicRegistrationResponse {
   airline?: string | null;
   presentation_slide?: string | null;
   opportunity_wall?: string | null;
+  opportunity_sheet?: string | null;
 }
 
 export async function fetchThematicSessions(): Promise<ThematicSession[]> {

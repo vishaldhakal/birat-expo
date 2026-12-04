@@ -33,11 +33,11 @@ const registrationStatuses: {
   value: RegistrationStatus | "";
   label: string;
 }[] = [
-  { value: "", label: "All Statuses" },
-  { value: "Pending", label: "Pending" },
-  { value: "Approved", label: "Approved" },
-  { value: "Rejected", label: "Rejected" },
-];
+    { value: "", label: "All Statuses" },
+    { value: "Pending", label: "Pending" },
+    { value: "Approved", label: "Approved" },
+    { value: "Rejected", label: "Rejected" },
+  ];
 
 export default function ThematicAdminTable() {
   const [page, setPage] = useState(1);
@@ -362,13 +362,12 @@ export default function ThematicAdminTable() {
                               name: item.name,
                             })
                           }
-                          className={`text-xs font-semibold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none ${
-                            item.status === "Approved"
-                              ? "bg-green-50 text-green-700 border-green-200"
-                              : item.status === "Rejected"
-                                ? "bg-red-50 text-red-700 border-red-200"
-                                : "bg-amber-50 text-amber-700 border-amber-200"
-                          }`}
+                          className={`text-xs font-semibold px-2.5 py-1 rounded-full border cursor-pointer focus:outline-none ${item.status === "Approved"
+                            ? "bg-green-50 text-green-700 border-green-200"
+                            : item.status === "Rejected"
+                              ? "bg-red-50 text-red-700 border-red-200"
+                              : "bg-amber-50 text-amber-700 border-amber-200"
+                            }`}
                         >
                           <option value="Pending">Pending</option>
                           <option value="Approved">Approved</option>
@@ -438,11 +437,10 @@ export default function ThematicAdminTable() {
                       )}
                       <button
                         onClick={() => setPage(pageNum)}
-                        className={`min-w-[32px] h-8 px-2 text-xs font-medium rounded-lg transition ${
-                          page === pageNum
-                            ? "bg-indigo-600 text-white"
-                            : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
-                        }`}
+                        className={`min-w-[32px] h-8 px-2 text-xs font-medium rounded-lg transition ${page === pageNum
+                          ? "bg-indigo-600 text-white"
+                          : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                          }`}
                       >
                         {pageNum}
                       </button>
@@ -598,7 +596,7 @@ export default function ThematicAdminTable() {
                 </h3>
                 <div className="space-y-2">
                   {selectedParticipant.sessions &&
-                  selectedParticipant.sessions.length > 0 ? (
+                    selectedParticipant.sessions.length > 0 ? (
                     selectedParticipant.sessions.map((session) => (
                       <div
                         key={session.id}
@@ -639,13 +637,12 @@ export default function ThematicAdminTable() {
               <div className="flex items-center gap-2">
                 <span className="text-xs text-gray-500">Status:</span>
                 <span
-                  className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                    selectedParticipant.status === "Approved"
-                      ? "bg-green-100 text-green-800"
-                      : selectedParticipant.status === "Rejected"
-                        ? "bg-red-100 text-red-800"
-                        : "bg-amber-100 text-amber-800"
-                  }`}
+                  className={`text-xs font-semibold px-2.5 py-1 rounded-full ${selectedParticipant.status === "Approved"
+                    ? "bg-green-100 text-green-800"
+                    : selectedParticipant.status === "Rejected"
+                      ? "bg-red-100 text-red-800"
+                      : "bg-amber-100 text-amber-800"
+                    }`}
                 >
                   {selectedParticipant.status || "Pending"}
                 </span>
@@ -660,11 +657,10 @@ export default function ThematicAdminTable() {
                         : "Approved";
                     handleStatusChange(selectedParticipant.id!, nextSt);
                   }}
-                  className={`px-4 py-2 text-sm font-medium text-white rounded-lg transition ${
-                    selectedParticipant.status === "Approved"
-                      ? "bg-red-600 hover:bg-red-700"
-                      : "bg-green-600 hover:bg-green-700"
-                  }`}
+                  className={`px-4 py-2 text-sm font-medium text-white rounded-lg transition ${selectedParticipant.status === "Approved"
+                    ? "bg-red-600 hover:bg-red-700"
+                    : "bg-green-600 hover:bg-green-700"
+                    }`}
                 >
                   {selectedParticipant.status === "Approved"
                     ? "Reject Registration"
