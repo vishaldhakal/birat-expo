@@ -339,7 +339,6 @@ export default function LearnAndWorkAdminTable() {
           <table className="w-full text-left text-sm text-gray-700">
             <thead className="bg-gray-50/80 text-xs font-semibold uppercase text-gray-500 border-b border-gray-200">
               <tr>
-                <th className="px-4 py-3.5">Ref Code</th>
                 <th className="px-4 py-3.5">Skill Zone</th>
                 <th className="px-4 py-3.5">Date & Time</th>
                 <th className="px-4 py-3.5">School / Group</th>
@@ -351,7 +350,7 @@ export default function LearnAndWorkAdminTable() {
             <tbody className="divide-y divide-gray-100">
               {isLoading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-16 text-center text-gray-400">
+                  <td colSpan={6} className="px-4 py-16 text-center text-gray-400">
                     <div className="flex flex-col items-center justify-center gap-2">
                       <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin" />
                       <span className="text-sm font-medium">Loading Learn & Work bookings...</span>
@@ -360,7 +359,7 @@ export default function LearnAndWorkAdminTable() {
                 </tr>
               ) : error ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-red-500">
+                  <td colSpan={6} className="px-4 py-12 text-center text-red-500">
                     <div className="flex flex-col items-center justify-center gap-2">
                       <AlertCircle className="w-8 h-8 text-red-400" />
                       <span className="font-semibold">Failed to load bookings from API</span>
@@ -378,7 +377,7 @@ export default function LearnAndWorkAdminTable() {
                 </tr>
               ) : filteredBookings.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-16 text-center text-gray-400">
+                  <td colSpan={6} className="px-4 py-16 text-center text-gray-400">
                     <div className="flex flex-col items-center justify-center gap-2">
                       <FileText className="w-10 h-10 text-gray-300" />
                       <span className="text-base font-semibold text-gray-700">
@@ -398,13 +397,6 @@ export default function LearnAndWorkAdminTable() {
                     key={b.id || b.ref}
                     className="hover:bg-slate-50/70 transition-colors"
                   >
-                    {/* Ref */}
-                    <td className="px-4 py-3.5 whitespace-nowrap">
-                      <span className="font-mono text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-900 border border-slate-200 rounded-lg">
-                        {b.ref}
-                      </span>
-                    </td>
-
                     {/* Zone */}
                     <td className="px-4 py-3.5 whitespace-nowrap">
                       <span className="font-semibold text-gray-900 block">{b.zone}</span>
