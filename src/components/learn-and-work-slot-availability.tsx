@@ -15,7 +15,7 @@ import {
   reopenSlot,
   SessionSlot,
 } from "@/api/learnAndWork";
-import { ZONES, EXPO_DAYS } from "./learn-and-work/constants";
+import { ZONES, EXPO_DAYS, TIME_SLOTS } from "./learn-and-work/constants";
 
 export default function LearnAndWorkSlotAvailability() {
   const [isOpen, setIsOpen] = useState<boolean>(true);
@@ -222,8 +222,21 @@ export default function LearnAndWorkSlotAvailability() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {slots.map((slot) => {
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {TIME_SLOTS.map((ts) => {
+                  const apiSlot = slots.find((s) => s.code === ts.id);
+                  const slot: SessionSlot = apiSlot
+                    ? { ...apiSlot, time: ts.time }
+                    : {
+                        code: ts.id as "A" | "B",
+                        session: `SESSION ${ts.id}`,
+                        time: ts.time,
+                        capacity: "1 Group (10–20 students)",
+                        is_available: true,
+                        is_closed: false,
+                        is_booked: false,
+                        status: "Available",
+                      };
                   const isUpdating = updatingCode === slot.code;
                   return (
                     <div
