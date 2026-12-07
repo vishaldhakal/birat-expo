@@ -85,9 +85,8 @@ export const BookingSection = forwardRef<HTMLDivElement, BookingSectionProps>(
               <p>
                 Each session hosts strictly <strong>one group of 10 to 20 students</strong>{" "}
                 accompanied by a teacher or chaperone. Sessions run for 2 hours daily:{" "}
-                <span className="font-semibold">9:30–11:30 AM</span>,{" "}
-                <span className="font-semibold">12:00–2:00 PM</span>, and{" "}
-                <span className="font-semibold">3:00–5:00 PM</span> from{" "}
+                <span className="font-semibold">10:30 AM–12:30 PM</span> and{" "}
+                <span className="font-semibold">1:30–3:30 PM</span> from{" "}
                 <strong>17 to 26 December 2026</strong>.
               </p>
             </div>

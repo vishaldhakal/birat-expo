@@ -12,9 +12,8 @@ export const ZONES = [
 ];
 
 export const SESSIONS = [
-  { label: "Session A", time: "9:30 AM – 11:30 AM", code: "A" },
-  { label: "Session B", time: "12:00 PM – 2:00 PM", code: "B" },
-  { label: "Session C", time: "3:00 PM – 5:00 PM", code: "C" },
+  { label: "Session A", time: "10:30 AM – 12:30 PM", code: "A" },
+  { label: "Session B", time: "1:30 PM – 3:30 PM", code: "B" },
 ];
 
 export const DAYS = [

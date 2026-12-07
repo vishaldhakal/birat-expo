@@ -120,9 +120,8 @@ export const ZONES: (ZoneData & { icon: React.ReactNode })[] = [
 ];
 
 export const TIME_SLOTS: TimeSlot[] = [
-  { id: "A", time: "9:30 AM – 11:30 AM", label: "Morning Session" },
-  { id: "B", time: "12:00 PM – 2:00 PM", label: "Midday Session" },
-  { id: "C", time: "3:00 PM – 5:00 PM", label: "Afternoon Session" },
+  { id: "A", time: "10:30 AM – 12:30 PM", label: "Morning Session" },
+  { id: "B", time: "1:30 PM – 3:30 PM", label: "Afternoon Session" },
 ];
 
 export const EXPO_DAYS: ExpoDay[] = Array.from({ length: 10 }, (_, i) => ({
