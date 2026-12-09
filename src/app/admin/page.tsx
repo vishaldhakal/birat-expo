@@ -16,11 +16,17 @@ export default function AdminPage() {
             Admin Dashboard
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            Manage stalls, thematic registrations, and training
+            Manage stalls, registrations, training, and enquiries
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/admin/bds-connect" className="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 transition">
+            BDS Connect
+          </Link>
+          <Link href="/admin/startup-and-entrepreneurship" className="bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-700 transition">
+            Startup & Entrepreneurship
+          </Link>
           <Link
             href="/admin/learn-and-work"
             className="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700 transition shadow-sm"
