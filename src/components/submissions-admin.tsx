@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import useSWR from "swr";
+import useSWR, { useSWRConfig } from "swr";
 import { X } from "lucide-react";
-import { BDSRegistration, fetchAdminSubmissionData, fetchSubmissionPage, Submission, SubmissionKind, submissionEndpoints, submissionPageUrl } from "@/api/admin-submissions";
-import { StartupRegistrationResponse } from "@/types/startupRegistration";
+import { BDSRegistration, fetchAdminSubmissionData, fetchSubmissionPage, Submission, SubmissionKind, submissionEndpoints, submissionPageUrl, updateStartupStatus } from "@/api/admin-submissions";
+import { RegistrationStatus, StartupRegistrationResponse } from "@/types/startupRegistration";
+
+const registrationStatuses: RegistrationStatus[] = ["Pending", "Contacted", "Confirmed", "Completed", "Cancelled"];
 
 const buttonStyle = "rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed";
 
@@ -30,6 +32,48 @@ function displayValue(value: unknown): string {
   if (value === null || value === undefined || value === "") return "—";
   if (typeof value === "boolean") return value ? "Yes" : "No";
   return typeof value === "object" ? JSON.stringify(value) : String(value);
+}
+
+function StatusDropdown({ id, status, disabled = false }: { id: number; status: RegistrationStatus; disabled?: boolean }) {
+  const { mutate } = useSWRConfig();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState<RegistrationStatus | null>(null);
+
+  async function changeStatus(value: RegistrationStatus) {
+    if (saving || value === status) return;
+    setSaving(true);
+    setPending(value);
+    setError("");
+    try {
+      const updated = await updateStartupStatus(id, value);
+      await mutate(`${submissionEndpoints.startup}${id}/`, updated, { revalidate: false });
+      await mutate(
+        key => typeof key === "string" && (key === submissionEndpoints.startup || key.startsWith(`${submissionEndpoints.startup}?`)),
+      ).catch(() => setError("Saved, but the list could not refresh. Please reload."));
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Unable to update status.");
+    } finally {
+      setPending(null);
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div>
+      <select
+        aria-label={`Status for submission ${id}`}
+        className="cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm disabled:cursor-wait disabled:opacity-50"
+        value={pending ?? status}
+        disabled={disabled || saving}
+        onChange={event => void changeStatus(event.target.value as RegistrationStatus)}
+      >
+        {registrationStatuses.map(value => <option key={value} value={value}>{value}</option>)}
+      </select>
+      {saving && <p role="status" className="mt-1 text-xs text-gray-500">Saving…</p>}
+      {error && <p role="alert" className="mt-1 max-w-xs text-xs text-red-700">{error}</p>}
+    </div>
+  );
 }
 
 function SubmissionDetails({ item, kind, close }: { item: Submission; kind: SubmissionKind; close: () => void }) {
@@ -71,7 +115,7 @@ function SubmissionDetails({ item, kind, close }: { item: Submission; kind: Subm
         {Object.entries(data ?? item).filter(([field]) => field !== "id").map(([field, value]) => (
           <div key={field} className="min-w-0">
             <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">{field.replaceAll("_", " ")}</dt>
-            <dd className="mt-1 whitespace-pre-wrap break-words text-sm text-gray-900">{field === "created_at" || field === "updated_at" ? formatSubmissionDate(value) : displayValue(value)}</dd>
+            <dd className="mt-1 whitespace-pre-wrap break-words text-sm text-gray-900">{field === "status" && kind === "startup" ? <StatusDropdown id={item.id} status={value as RegistrationStatus} disabled={isLoading || !!error} /> : field === "created_at" || field === "updated_at" ? formatSubmissionDate(value) : displayValue(value)}</dd>
           </div>
         ))}
       </dl>
@@ -81,13 +125,16 @@ function SubmissionDetails({ item, kind, close }: { item: Submission; kind: Subm
 
 export default function SubmissionsAdmin({ kind }: { kind: SubmissionKind }) {
   const [url, setUrl] = useState(submissionEndpoints[kind]);
+  const [status, setStatus] = useState<RegistrationStatus | "">("");
   const [selected, setSelected] = useState<Submission | null>(null);
   const { data, error, isLoading, isValidating } = useSWR(url, fetchSubmissionPage, { shouldRetryOnError: false });
   const title = kind === "bds" ? "BDS Connect Registrations" : "Startup & Entrepreneurship Enquiries";
   const rows = data?.results ?? [];
 
   function navigate(link: string) {
-    setUrl(submissionPageUrl(kind, link));
+    const pageUrl = new URL(submissionPageUrl(kind, link));
+    if (kind === "startup" && status) pageUrl.searchParams.set("status", status);
+    setUrl(pageUrl.toString());
     setSelected(null);
   }
 
@@ -100,14 +147,37 @@ export default function SubmissionsAdmin({ kind }: { kind: SubmissionKind }) {
           <Link className={buttonStyle} href={kind === "bds" ? "/admin/startup-and-entrepreneurship" : "/admin/bds-connect"}>{kind === "bds" ? "Startup Enquiries" : "BDS Connect"}</Link>
         </div>
         <section className="overflow-hidden rounded-xl border bg-white shadow-sm" aria-label="Submissions">
+          {kind === "startup" && (
+            <div className="border-b p-4">
+              <label className="flex w-full flex-col gap-1.5 text-sm font-medium text-gray-700 sm:w-56">
+                Status
+                <select
+                  className="rounded-lg border border-gray-300 bg-white px-3 py-2"
+                  value={status}
+                  onChange={(event) => {
+                    const value = event.target.value as RegistrationStatus | "";
+                    setStatus(value);
+                    const params = new URLSearchParams();
+                    if (value) params.set("status", value);
+                    setUrl(submissionEndpoints.startup + (value ? `?${params.toString()}` : ""));
+                    setSelected(null);
+                  }}
+                >
+                  <option value="">All statuses</option>
+                  {registrationStatuses.map(value => <option key={value} value={value}>{value}</option>)}
+                </select>
+              </label>
+            </div>
+          )}
           {error ? <div className="p-6 text-red-700" role="alert">{error.message}</div> : isLoading ? <p className="p-6 text-gray-500" role="status">Loading submissions…</p> : <>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">{title}</caption>
-                <thead className="bg-gray-50 text-gray-600"><tr>{["ID", "Name", "Track", "Organisation", "Phone", "Email", "Submitted", "Details"].map(label => <th scope="col" className="whitespace-nowrap px-4 py-3" key={label}>{label}</th>)}</tr></thead>
+                <thead className="bg-gray-50 text-gray-600"><tr>{["ID", "Name", ...(kind === "startup" ? ["Status"] : []), "Track", "Organisation", "Phone", "Email", "Submitted", "Details"].map(label => <th scope="col" className="whitespace-nowrap px-4 py-3" key={label}>{label}</th>)}</tr></thead>
                 <tbody className="divide-y">{rows.map(item => <tr key={item.id} className="align-top">
                   <td className="px-4 py-3">{item.id}</td>
-                  <td className="px-4 py-3 font-medium">{"name" in item ? item.name : item.full_name}{"status" in item && <span className="mt-1 block text-xs text-gray-500">{item.status}</span>}</td>
+                  <td className="px-4 py-3 font-medium">{"name" in item ? item.name : item.full_name}</td>
+                  {kind === "startup" && <td className="px-4 py-3">{"status" in item && <StatusDropdown id={item.id} status={item.status} />}</td>}
                   <td className="px-4 py-3">{item.track === "business" ? "Business" : item.track === "provider" ? "Service Provider" : item.track}</td>
                   <td className="px-4 py-3">{displayValue("full_name" in item ? item.organization_name : item.business_name)}</td>
                   <td className="px-4 py-3 whitespace-nowrap">{item.phone}</td>

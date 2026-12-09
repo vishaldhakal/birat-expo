@@ -1,6 +1,6 @@
 import axios from "axios";
 import { BDSConnectPayload, BDS_API_BASE_URL } from "./bdsConnect";
-import { StartupRegistrationResponse } from "@/types/startupRegistration";
+import { RegistrationStatus, StartupRegistrationResponse } from "@/types/startupRegistration";
 
 export type BDSRegistration = BDSConnectPayload & { id: number; created_at: string };
 export type StartupSummary = Pick<StartupRegistrationResponse,
@@ -21,6 +21,27 @@ export const submissionEndpoints = {
   bds: `${BDS_API_BASE_URL}/api/bds/connect/`,
   startup: `${BDS_API_BASE_URL}/api/startup/registrations/`,
 };
+
+export async function updateStartupStatus(id: number, status: RegistrationStatus) {
+  const token = localStorage.getItem("adminToken") || localStorage.getItem("jwtToken");
+  try {
+    const { data } = await axios.patch<StartupRegistrationResponse>(
+      `${submissionEndpoints.startup}${id}/`,
+      { status },
+      { headers: { Accept: "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) } },
+    );
+    return data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      if ([401, 403].includes(error.response?.status ?? 0)) {
+        throw new Error("Access denied. An authenticated admin/staff session is required to update status.");
+      }
+      const message = error.response?.data?.status ?? error.response?.data?.detail;
+      if (message) throw new Error(Array.isArray(message) ? message.join(", ") : String(message));
+    }
+    throw new Error("Unable to update status. Please try again.");
+  }
+}
 
 export async function fetchAdminSubmissionData<T>(url: string): Promise<T> {
   const token = localStorage.getItem("adminToken") || localStorage.getItem("jwtToken");
