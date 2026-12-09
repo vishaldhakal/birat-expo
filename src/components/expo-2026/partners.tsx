@@ -93,8 +93,8 @@ export default function Partners2026() {
         </div>
 
         {/* ── Official Sponsor & Partner Board ── */}
-        <SponsorBoard2026 />
       </div>
+        <SponsorBoard2026 />
     </section>
   );
 }
