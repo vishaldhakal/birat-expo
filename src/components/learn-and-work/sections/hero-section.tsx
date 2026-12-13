@@ -129,10 +129,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ countdownText }) => {
           </div>
           <div className="p-4 sm:p-5 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-amber-400/40 transition-colors">
             <span className="block text-2xl sm:text-3xl font-extrabold text-amber-300 font-serif">
-              3 Sessions
+              2 Sessions
             </span>
             <span className="text-xs sm:text-sm text-blue-200/80 font-medium tracking-wide">
-              Daily per Zone (15-20 / group)
+              Daily per Zone (10-20 / group)
             </span>
           </div>
         </div>
