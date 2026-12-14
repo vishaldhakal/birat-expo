@@ -63,38 +63,38 @@ export default function CountdownTimer2026() {
     return () => clearInterval(interval);
   }, []);
 
+  if (hasStarted) return null;
+
   return (
     <section
       className="w-full container mx-auto px-4 md:px-8 py-8 sm:py-12 text-center"
       aria-label="Birat Expo 2026 countdown"
     >
       <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-600 tracking-tight">
-        {hasStarted ? "Birat Expo is now live" : "Birat Expo starts in"}
+        Birat Expo starts in
       </h2>
 
-      {!hasStarted && (
-        <div
-          role="timer"
-          className="mt-8 sm:mt-10 grid grid-cols-4 gap-2 sm:gap-6 md:gap-10 max-w-4xl mx-auto"
-        >
-          <TimeUnit value={timeLeft.days} label="Days" isMounted={isMounted} />
-          <TimeUnit
-            value={timeLeft.hours}
-            label="Hours"
-            isMounted={isMounted}
-          />
-          <TimeUnit
-            value={timeLeft.minutes}
-            label="Minutes"
-            isMounted={isMounted}
-          />
-          <TimeUnit
-            value={timeLeft.seconds}
-            label="Seconds"
-            isMounted={isMounted}
-          />
-        </div>
-      )}
+      <div
+        role="timer"
+        className="mt-8 sm:mt-10 grid grid-cols-4 gap-2 sm:gap-6 md:gap-10 max-w-4xl mx-auto"
+      >
+        <TimeUnit value={timeLeft.days} label="Days" isMounted={isMounted} />
+        <TimeUnit
+          value={timeLeft.hours}
+          label="Hours"
+          isMounted={isMounted}
+        />
+        <TimeUnit
+          value={timeLeft.minutes}
+          label="Minutes"
+          isMounted={isMounted}
+        />
+        <TimeUnit
+          value={timeLeft.seconds}
+          label="Seconds"
+          isMounted={isMounted}
+        />
+      </div>
     </section>
   );
 }
