@@ -21,7 +21,7 @@ export default function ThematicRegistrationPage() {
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2.5">
           <span className="rounded-full border border-white/[0.18] bg-white/[0.12] px-3.5 py-1.5 text-[13px]">
-            📅 22, 23 &amp; 25 December 2026
+            📅 20, 21 &amp; 22 December 2026
           </span>
           <span className="rounded-full border border-white/[0.18] bg-white/[0.12] px-3.5 py-1.5 text-[13px]">
             📍 Degree Campus, Biratnagar, Nepal
